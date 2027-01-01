@@ -578,6 +578,29 @@ message($("adminStatus"),"האימון נשמר והלוח הציבורי עוד
 }catch(e){message($("adminStatus"),e.message,true)}
 }
 
+function friendlyDeviceName(raw){
+const value=String(raw||"").trim();
+if(!value)return "מכשיר לא מזוהה";
+
+// Custom label used by the Scriptable widget.
+if(/karate\s*daily.*scriptable|scriptable.*widget/i.test(value))return "Scriptable Widget";
+
+const isIPhone=/iPhone/i.test(value);
+const isIPad=/iPad/i.test(value);
+const isAndroid=/Android/i.test(value);
+const isWindows=/Windows NT/i.test(value);
+const isMac=/Macintosh|Mac OS X/i.test(value);
+const isChrome=/Chrome\//i.test(value)&&!/Edg\//i.test(value);
+const isEdge=/Edg\//i.test(value);
+const isFirefox=/Firefox\//i.test(value);
+const isSafari=/Safari\//i.test(value)&&!/Chrome\//i.test(value)&&!/CriOS\//i.test(value);
+const isCriOS=/CriOS\//i.test(value);
+
+let device=isIPhone?"iPhone":isIPad?"iPad":isAndroid?"Android":isWindows?"Windows":isMac?"Mac":"מכשיר";
+let browser=isEdge?"Edge":isFirefox?"Firefox":isCriOS?"Chrome":isChrome?"Chrome":isSafari?"Safari":"דפדפן";
+return device+" · "+browser;
+}
+
 async function refreshDevices(){
 try{
 const d=await adminApi("/api/admin/devices"),host=$("deviceList");
@@ -588,7 +611,7 @@ for(const x of d.devices){
 const card=document.createElement("div");
 card.className="device";
 const title=document.createElement("strong"),details=document.createElement("small");
-title.textContent=x.coach_name+" · "+(x.device_label||"מכשיר לא מזוהה");
+title.textContent=x.coach_name+" · "+friendlyDeviceName(x.device_label);
 details.textContent="סטטוס: "+x.status+" · כניסה אחרונה: "+(x.last_seen_at||"לא ידוע");
 card.append(title,details);
 
@@ -619,6 +642,20 @@ message($("adminStatus"),"הגישה בוטלה")
 };
 card.append(b)
 }
+
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="הסר מהרשימה";
+remove.onclick=async()=>{
+if(!confirm("להסיר את המכשיר של "+x.coach_name+" מהרשימה? הפעולה לא תחסום אותו. אם יתחבר שוב, הוא יופיע מחדש."))return;
+remove.disabled=true;
+try{
+await adminApi("/api/admin/delete-device",postJson("",{deviceId:x.id}));
+await refreshDevices();
+message($("adminStatus"),"המכשיר הוסר מהרשימה. ניתן להתחבר ממנו מחדש.")
+}catch(e){remove.disabled=false;message($("adminStatus"),e.message,true)}
+};
+card.append(remove);
 host.append(card)
 }
 }catch(e){message($("adminStatus"),e.message,true)}
