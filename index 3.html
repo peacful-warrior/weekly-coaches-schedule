@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>KARATE DAILY</title>
+<style>
+:root{color-scheme:dark;--bg:#101113;--panel:#191a1d;--panel2:#202125;--gold:#c8a65b;--gold2:#e1c77f;--text:#f4f1e9;--muted:#aaa69b;--line:#39352b;--green:#9fc5a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25221a 0,#101113 46%);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:28px 16px 56px}
+header{text-align:center;margin:12px 0 26px} .mark{color:var(--gold);font-size:13px;letter-spacing:.28em;font-weight:700}
+h1{font-size:clamp(28px,6vw,42px);letter-spacing:.04em;margin:8px 0 4px;font-weight:800}
+.subtitle{color:var(--muted);font-size:14px}
+.panel{background:linear-gradient(145deg,#1d1e21,#151619);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0005;margin:16px 0}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #65532e;border-radius:13px;background:linear-gradient(135deg,#d7b96d,#a9873e);color:#17140d;font-weight:750;padding:14px 18px;min-height:48px;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:#242529;color:var(--text);border-color:#49443a}button.ghost{background:transparent;color:var(--gold2);border-color:#66542e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions .wide{grid-column:1/-1}
+input{width:100%;background:#101114;border:1px solid #49443a;border-radius:11px;color:var(--text);padding:13px;margin:6px 0 14px;outline:none}input:focus{border-color:var(--gold)}
+label{font-size:13px;color:var(--muted)}.hint,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2{font-size:21px;margin:0 0 14px}h3{font-size:18px;margin:0 0 8px}.gold{color:var(--gold2)}
+#status{min-height:22px;color:var(--gold2);font-size:14px;margin-top:10px}
+#clock{color:var(--muted);text-align:center;font-size:14px;margin:8px 0 14px}
+#next{background:#24231f;border:1px solid #65532e;border-radius:15px;padding:15px;margin:12px 0 18px;line-height:1.6}
+nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px}nav button{flex:1;min-width:48px;padding:10px 8px;min-height:42px;font-size:14px}
+nav button.active{background:var(--gold2);color:#17140d}
+.session{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#1d1e21;border:1px solid #343438;border-radius:14px;padding:14px;margin:9px 0}
+.session.now{border-color:var(--gold);background:#28251d}.time{color:var(--gold2);font-size:14px;margin-top:4px;direction:ltr;text-align:right}
+.links{display:flex;gap:7px;flex-wrap:wrap}.links a{color:var(--text);text-decoration:none;background:#303136;border:1px solid #4b4639;border-radius:9px;padding:9px 11px;font-size:13px}.links a.sheet{color:var(--gold2)}
+.error{color:#ffaaa0}.pill{display:inline-block;border:1px solid #5c4c2b;border-radius:99px;padding:5px 10px;color:var(--gold2);font-size:12px}
+@media(max-width:520px){main{padding:18px 12px 40px}.panel{padding:16px}.session{grid-template-columns:1fr}.links a{flex:1;text-align:center}.actions{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark">KARATE DAILY</div><h1>לוח האימונים</h1><div class="subtitle">משמעת · דרך חיים · ביטחון עצמי</div></header>
+
+<section id="loginPanel" class="panel">
+  <h2>כניסת מאמנים</h2>
+  <label for="coachName">שם המאמן</label>
+  <input id="coachName" autocomplete="name" maxlength="60" placeholder="הקלד את שמך">
+  <label for="coachPassword">סיסמת מאמנים</label>
+  <input id="coachPassword" type="password" autocomplete="current-password" placeholder="סיסמה משותפת">
+  <button id="loginBtn" class="wide" style="width:100%">כניסה למערכת</button>
+  <div id="loginStatus" role="status"></div>
+  <p class="hint">הכניסה מיועדת למאמנים מורשים. לאחר ההתחברות ניתן לצפות בכל לוחות האימונים.</p>
+</section>
+
+<section id="appPanel" class="hidden">
+  <div class="panel">
+    <div class="row"><div><span class="pill">מחובר</span><h2 id="welcome" style="margin:10px 0 0"></h2></div><button id="logoutBtn" class="ghost">התנתקות</button></div>
+    <div class="actions">
+      <button id="allBtn" class="wide">לו״ז כללי</button>
+      <button id="yuvalBtn" class="secondary">יובל</button>
+      <button id="noamBtn" class="secondary">נועם</button>
+    </div>
+  </div>
+  <div id="scheduleArea" class="panel hidden">
+    <div class="row"><h2 id="scheduleTitle">לוח אימונים</h2><span id="coachTag" class="pill"></span></div>
+    <div id="clock"></div><div id="next"></div><nav id="days"></nav><h3 id="dayHeading"></h3><div id="sessions"></div>
+  </div>
+</section>
+</main>
+<script>
+const API="https://karate-daily-api.noamblanka10.workers.dev";
+const $=id=>document.getElementById(id);
+const DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+let token=sessionStorage.getItem("kd_token")||"";
+let schedules=null, selectedCoach="all", selectedDay=null;
+let deviceId=localStorage.getItem("kd_device_id");
+if(!deviceId){deviceId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem("kd_device_id",deviceId)}
+function authHeaders(){return {"Authorization":"Bearer "+token}}
+function message(el,text,error=false){el.textContent=text;el.className=error?"error":""}
+async function api(path,options={}){const res=await fetch(API+path,{...options,headers:{...(options.headers||{}),...(token?authHeaders():{})}});let data;try{data=await res.json()}catch{throw new Error("השרת החזיר תשובה לא תקינה")}if(!res.ok||data.success===false)throw new Error(data.message||"הפעולה נכשלה");return data}
+async function login(){
+ const name=$("coachName").value.trim(),password=$("coachPassword").value;
+ if(!name||!password){message($("loginStatus"),"יש למלא שם וסיסמה",true);return}
+ $("loginBtn").disabled=true;message($("loginStatus"),"מתחבר...");
+ try{
+  const data=await api("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,password,deviceId,deviceLabel:navigator.userAgent.slice(0,140)})});
+  token=data.token;sessionStorage.setItem("kd_token",token);$("coachPassword").value="";
+  await loadApp(data.coach||name,data.defaultSchedule||"all");
+ }catch(e){message($("loginStatus"),e.message,true)}
+ finally{$("loginBtn").disabled=false}
+}
+async function loadApp(name,defaultSchedule){
+ try{
+  const data=await api("/api/schedules");
+  schedules=data.schedules;
+  if(!schedules||!schedules.noam||!schedules.yuval||!schedules.all)throw new Error("נתוני לוחות האימונים חסרים בשרת");
+  $("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("welcome").textContent="שלום, "+name;
+  selectedCoach=["noam","yuval","all"].includes(defaultSchedule)?defaultSchedule:"all";
+  showSchedule(selectedCoach);
+ }catch(e){token="";sessionStorage.removeItem("kd_token");$("loginPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");message($("loginStatus"),e.message,true)}
+}
+function min(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+function nowParts(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const get=t=>p.find(x=>x.type===t).value;return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday")),minute:Number(get("hour"))*60+Number(get("minute"))}}
+function showSchedule(which){selectedCoach=which;selectedDay=null;$("scheduleArea").classList.remove("hidden");$("scheduleTitle").textContent=which==="all"?"לו״ז כללי":which==="noam"?"לו״ז נועם":"לו״ז יובל";$("coachTag").textContent="תצוגה";render()}
+function render(){
+ if(!schedules)return;const schedule=schedules[selectedCoach],{day,minute}=nowParts(),view=selectedDay===null?day:selectedDay;
+ $("clock").textContent=new Intl.DateTimeFormat("he-IL",{timeZone:"Asia/Jerusalem",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(new Date());
+ let current=null,next=null;
+ for(let i=0;i<7;i++){const k=(day+i)%7;for(const x of (schedule[k]||[])){if(i===0&&min(x.start)<=minute&&minute<min(x.end))current={x,k};if(!next&&(i>0||min(x.start)>minute))next={x,k}}}
+ const item=current||next;$("next").textContent=item?(current?"🥋 אימון מתקיים עכשיו: ":"האימון הבא: ")+DAYS[item.k]+" · "+item.x.start+"–"+item.x.end+" · "+item.x.name+(selectedCoach==="all"&&item.x.coaches?" · "+item.x.coaches.join(" ו"):""):"אין אימונים נוספים השבוע";
+ $("days").replaceChildren();DAYS.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d;b.className=i===view?"active":"secondary";b.onclick=()=>{selectedDay=i;render()};$("days").append(b)});
+ $("dayHeading").textContent="יום "+DAYS[view];$("sessions").replaceChildren();const list=schedule[view]||[];
+ if(!list.length){$("sessions").textContent="אין אימונים ביום הזה";return}
+ for(const x of list){const row=document.createElement("div");row.className="session"+(view===day&&min(x.start)<=minute&&minute<min(x.end)?" now":"");const info=document.createElement("div");const name=document.createElement("strong");name.textContent=x.name;const time=document.createElement("div");time.className="time";time.textContent=x.start+"–"+x.end;info.append(name,time);if(selectedCoach==="all"&&x.coaches){const tag=document.createElement("div");tag.className="muted";tag.textContent="מאמן קבוע: "+x.coaches.join(" ו");info.append(tag)}row.append(info);const links=document.createElement("div");links.className="links";const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="נוכחות ↗";links.append(a);if(x.sheetUrl){const sh=document.createElement("a");sh.href=x.sheetUrl;sh.target="_blank";sh.rel="noopener noreferrer";sh.className="sheet";sh.textContent="Google Sheets ↗";links.append(sh)}row.append(links);$("sessions").append(row)}
+}
+async function logout(){try{await api("/api/logout",{method:"POST"})}catch{}token="";schedules=null;sessionStorage.removeItem("kd_token");$("appPanel").classList.add("hidden");$("scheduleArea").classList.add("hidden");$("loginPanel").classList.remove("hidden");message($("loginStatus"),"התנתקת מהמערכת")}
+$("loginBtn").addEventListener("click",login);$("coachPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});$("logoutBtn").addEventListener("click",logout);
+$("allBtn").onclick=()=>showSchedule("all");$("yuvalBtn").onclick=()=>showSchedule("yuval");$("noamBtn").onclick=()=>showSchedule("noam");
+async function restore(){if(!token)return;try{const me=await api("/api/me");await loadApp(me.coach,me.defaultSchedule)}catch{token="";sessionStorage.removeItem("kd_token")}}
+restore();setInterval(()=>{if(schedules&&!$("scheduleArea").classList.contains("hidden"))render()},15000);
+</script>
+</body></html>
