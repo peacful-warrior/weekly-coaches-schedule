@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -7,48 +6,48 @@
 <meta name="theme-color" content="#111214">
 <title>KARATE DAILY</title>
 <style>
-:root{color-scheme:dark;--bg:#101113;--panel:#191a1d;--panel2:#202125;--gold:#c8a65b;--gold2:#e1c77f;--text:#f4f1e9;--muted:#aaa69b;--line:#39352b;--green:#9fc5a8}
+:root{color-scheme:dark;--bg:#101113;--panel:#191a1d;--panel2:#202125;--accent:#bd4145;--accent2:#e27678;--blue:#789eaa;--text:#f4f1e9;--muted:#aaaeb5;--line:#393238;--green:#9fc5a8}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#25221a 0,#101113 46%);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at top,#24191c 0,#101113 48%);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 main{width:min(760px,100%);margin:auto;padding:28px 16px 56px}
 header{text-align:center;margin:12px 0 26px}
-.mark{color:var(--gold);font-size:13px;letter-spacing:.28em;font-weight:700}
+.mark{color:var(--accent2);font-size:13px;letter-spacing:.28em;font-weight:700}
 h1{font-size:clamp(28px,6vw,42px);letter-spacing:.04em;margin:8px 0 4px;font-weight:800}
 .subtitle{color:var(--muted);font-size:14px}
 .panel{background:linear-gradient(145deg,#1d1e21,#151619);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0005;margin:16px 0}
 button,input{font:inherit}
-button{cursor:pointer;border:1px solid #65532e;border-radius:13px;background:linear-gradient(135deg,#d7b96d,#a9873e);color:#17140d;font-weight:750;padding:14px 18px;min-height:48px;transition:transform .15s,filter .15s}
+button{cursor:pointer;border:1px solid #9f383d;border-radius:13px;background:linear-gradient(135deg,#d85a5e,#a92f37);color:#fff7f4;font-weight:750;padding:14px 18px;min-height:48px;transition:transform .15s,filter .15s}
 button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 button:disabled{opacity:.55;cursor:wait;transform:none}
-button.secondary{background:#242529;color:var(--text);border-color:#49443a}
-button.ghost{background:transparent;color:var(--gold2);border-color:#66542e}
+button.secondary{background:#242529;color:var(--text);border-color:#494047}
+button.ghost{background:transparent;color:var(--accent2);border-color:#794247}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .actions .wide{grid-column:1/-1}
-input{width:100%;background:#101114;border:1px solid #49443a;border-radius:11px;color:var(--text);padding:13px;margin:6px 0 14px;outline:none}
-input:focus{border-color:var(--gold)}
+input{width:100%;background:#101114;border:1px solid #494047;border-radius:11px;color:var(--text);padding:13px;margin:6px 0 14px;outline:none}
+input:focus{border-color:var(--accent2)}
 label{font-size:13px;color:var(--muted)}
 .hint,.muted{color:var(--muted);font-size:13px;line-height:1.6}
 .hidden{display:none!important}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 h2{font-size:21px;margin:0 0 14px}
 h3{font-size:18px;margin:0 0 8px}
-.gold{color:var(--gold2)}
-#status{min-height:22px;color:var(--gold2);font-size:14px;margin-top:10px}
+.gold{color:var(--accent2)}
+#status{min-height:22px;color:var(--accent2);font-size:14px;margin-top:10px}
 #clock{color:var(--muted);text-align:center;font-size:14px;margin:8px 0 14px}
-#next{background:#24231f;border:1px solid #65532e;border-radius:15px;padding:15px;margin:12px 0 18px;line-height:1.6}
+#next{background:linear-gradient(135deg,#2b2023,#242125);border:1px solid #794247;border-radius:15px;padding:15px;margin:12px 0 18px;line-height:1.6}
 nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px}
 nav button{flex:1;min-width:48px;padding:10px 8px;min-height:42px;font-size:14px}
-nav button.active{background:var(--gold2);color:#17140d}
+nav button.active{background:var(--accent);border-color:var(--accent2);color:#fff7f4}
 .session{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#1d1e21;border:1px solid #343438;border-radius:14px;padding:14px;margin:9px 0}
-.session.now{border-color:var(--gold);background:#28251d}
-.time{color:var(--gold2);font-size:14px;margin-top:4px;direction:ltr;text-align:right}
+.session.now{border-color:var(--accent2);background:linear-gradient(135deg,#302124,#252125)}
+.time{color:var(--blue);font-size:14px;margin-top:4px;direction:ltr;text-align:right}
 .links{display:flex;gap:7px;flex-wrap:wrap}
-.links a{color:var(--text);text-decoration:none;background:#303136;border:1px solid #4b4639;border-radius:9px;padding:9px 11px;font-size:13px}
-.links a.sheet{color:var(--gold2)}
+.links a{color:var(--text);text-decoration:none;background:#303136;border:1px solid #4b4148;border-radius:9px;padding:9px 11px;font-size:13px}
+.links a.sheet{color:#9fc3ce;border-color:#49616a}
 .error{color:#ffaaa0}
-.pill{display:inline-block;border:1px solid #5c4c2b;border-radius:99px;padding:5px 10px;color:var(--gold2);font-size:12px}
+.pill{display:inline-block;border:1px solid #794247;border-radius:99px;padding:5px 10px;color:var(--accent2);font-size:12px}
 .admin-list{display:grid;gap:9px}
-.device{background:#202125;border:1px solid #39352b;border-radius:12px;padding:12px}
+.device{background:#202125;border:1px solid #393238;border-radius:12px;padding:12px}
 .device small{display:block;color:var(--muted);margin-top:5px}
 .device button{margin-top:9px}
 @media(max-width:520px){
@@ -64,79 +63,85 @@ nav button.active{background:var(--gold2);color:#17140d}
 <main>
 <header>
 <div class="mark">KARATE DAILY</div>
-<h1>לוח האימונים</h1>
+<h1>לוז אימונים שבועי</h1>
 <div class="subtitle">משמעת · דרך חיים · ביטחון עצמי</div>
 </header>
 
 <section id="loginPanel" class="panel">
-<h2>כניסת מאמנים</h2>
-<label for="coachName">שם המאמן</label>
-<input id="coachName" autocomplete="name" maxlength="60" placeholder="הקלד את שמך">
-<label for="coachPassword">סיסמת מאמנים</label>
-<input id="coachPassword" type="password" autocomplete="current-password" placeholder="סיסמה משותפת">
-<button id="loginBtn" class="wide" style="width:100%">כניסה למערכת</button>
-<div id="loginStatus" role="status"></div>
-<p class="hint">הכניסה מיועדת למאמנים מורשים. לאחר ההתחברות ניתן לצפות בכל לוחות האימונים.</p>
+  <h2>כניסת מאמנים</h2>
+  <label for="coachName">שם המאמן</label>
+  <input id="coachName" autocomplete="name" maxlength="60" placeholder="הקלד את שמך">
+  <label for="coachPassword">סיסמת מאמנים</label>
+  <input id="coachPassword" type="password" autocomplete="current-password" placeholder="סיסמה משותפת">
+  <button id="loginBtn" class="wide" style="width:100%">כניסה למערכת</button>
+  <div id="loginStatus" role="status"></div>
+  <p class="hint">הכניסה מיועדת למאמנים מורשים. לאחר ההתחברות ניתן לצפות בכל לוחות האימונים.</p>
 </section>
 
 <section id="appPanel" class="hidden">
-<div class="panel">
-<div class="row">
-<div><span class="pill">מחובר</span><h2 id="welcome" style="margin:10px 0 0"></h2></div>
-<button id="logoutBtn" class="ghost">התנתקות</button>
-</div>
-<div class="actions">
-<button id="allBtn" class="wide">לו״ז כללי</button>
-<button id="yuvalBtn" class="secondary">יובל</button>
-<button id="noamBtn" class="secondary">נועם</button>
-</div>
-</div>
+  <div class="panel">
+    <div class="row">
+      <div>
+        <span class="pill">מחובר</span>
+        <h2 id="welcome" style="margin:10px 0 0"></h2>
+      </div>
+      <button id="logoutBtn" class="ghost">התנתקות</button>
+    </div>
+    <div class="actions">
+      <button id="allBtn" class="wide">לו״ז כללי</button>
+      <button id="yuvalBtn" class="secondary">יובל</button>
+      <button id="noamBtn" class="secondary">נועם</button>
+    </div>
+  </div>
 
-<div id="scheduleArea" class="panel hidden">
-<div class="row"><h2 id="scheduleTitle">לוח אימונים</h2><span id="coachTag" class="pill"></span></div>
-<div id="clock"></div>
-<div id="next"></div>
-<nav id="days"></nav>
-<h3 id="dayHeading"></h3>
-<div id="sessions"></div>
-</div>
+  <div id="scheduleArea" class="panel hidden">
+    <div class="row">
+      <h2 id="scheduleTitle">לוח אימונים</h2>
+      <span id="coachTag" class="pill"></span>
+    </div>
+    <div id="clock"></div>
+    <div id="next"></div>
+    <nav id="days"></nav>
+    <h3 id="dayHeading"></h3>
+    <div id="sessions"></div>
+  </div>
 
-<div class="panel">
-<div class="row">
-<h2 style="margin:0">ניהול מערכת</h2>
-<button id="adminToggle" class="ghost">כניסת מנהל</button>
-</div>
+  <div class="panel">
+    <div class="row">
+      <h2 style="margin:0">ניהול מערכת</h2>
+      <button id="adminToggle" class="ghost">כניסת מנהל</button>
+    </div>
 
-<div id="adminLoginArea" class="hidden" style="margin-top:14px">
-<label for="adminPassword">סיסמת מנהל</label>
-<input id="adminPassword" type="password" autocomplete="current-password" placeholder="סיסמת מנהל">
-<button id="adminLoginBtn" style="width:100%">אימות מנהל</button>
-<div id="adminLoginStatus" role="status"></div>
-</div>
+    <div id="adminLoginArea" class="hidden" style="margin-top:14px">
+      <label for="adminPassword">סיסמת מנהל</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="סיסמת מנהל">
+      <button id="adminLoginBtn" style="width:100%">אימות מנהל</button>
+      <div id="adminLoginStatus" role="status"></div>
+    </div>
 
-<div id="adminArea" class="hidden" style="margin-top:16px">
-<div class="row">
-<span class="pill">הרשאת מנהל פעילה במכשיר זה</span>
-<button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button>
-</div>
+    <div id="adminArea" class="hidden" style="margin-top:16px">
+      <div class="row">
+        <span class="pill">הרשאת מנהל פעילה במכשיר זה</span>
+        <button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button>
+      </div>
 
-<h3 style="margin-top:18px">מכשירים</h3>
-<button id="refreshDevicesBtn" class="secondary" style="width:100%">רענון רשימת מכשירים</button>
-<div id="deviceList" class="admin-list" style="margin-top:10px"></div>
+      <h3 style="margin-top:18px">מכשירים</h3>
+      <button id="refreshDevicesBtn" class="secondary" style="width:100%">רענון רשימת מכשירים</button>
+      <div id="deviceList" class="admin-list" style="margin-top:10px"></div>
 
-<h3 style="margin-top:20px">לוח ברירת מחדל למאמן</h3>
-<label for="defaultCoachName">שם המאמן</label>
-<input id="defaultCoachName" placeholder="שם המאמן">
-<label for="defaultScheduleSelect">לוח ברירת מחדל</label>
-<select id="defaultScheduleSelect" style="width:100%;background:#101114;border:1px solid #49443a;border-radius:11px;color:var(--text);padding:13px;margin:6px 0 14px">
-<option value="all">כללי</option>
-<option value="noam">נועם</option>
-<option value="yuval">יובל</option>
-</select>
-<button id="saveDefaultBtn" style="width:100%">שמירת לוח ברירת מחדל</button>
-<div id="adminStatus" role="status"></div>
-</div>
-</div>
+      <h3 style="margin-top:20px">לוח ברירת מחדל למאמן</h3>
+      <label for="defaultCoachName">שם המאמן</label>
+      <input id="defaultCoachName" placeholder="שם המאמן">
+      <label for="defaultScheduleSelect">לוח ברירת מחדל</label>
+      <select id="defaultScheduleSelect" style="width:100%;background:#101114;border:1px solid #494047;border-radius:11px;color:var(--text);padding:13px;margin:6px 0 14px">
+        <option value="all">כללי</option>
+        <option value="noam">נועם</option>
+        <option value="yuval">יובל</option>
+      </select>
+      <button id="saveDefaultBtn" style="width:100%">שמירת לוח ברירת מחדל</button>
+      <div id="adminStatus" role="status"></div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -454,60 +459,35 @@ async function refreshDevices(){
 
    card.append(title,details);
 
-   if(d.status==="revoked"){
-    const btn=document.createElement("button");
-    btn.className="ghost";
-    btn.textContent="ביטול חסימה / החזרת גישה";
+   const btn=document.createElement("button");
+   btn.className=d.status==="revoked"?"":"ghost";
+   btn.textContent=d.status==="revoked"?"ביטול חסימה / החזרת גישה":"ביטול גישה למכשיר";
 
-    btn.onclick=async()=>{
-     if(!confirm("להחזיר את הגישה למכשיר הזה?"))return;
+   btn.onclick=async()=>{
+    const restoring=d.status==="revoked";
+    const question=restoring
+     ?"להסיר את החסימה ולהחזיר גישה למכשיר הזה?"
+     :"לבטל את הגישה של המכשיר הזה?";
+    if(!confirm(question))return;
 
-     btn.disabled=true;
+    try{
+     await adminApi(restoring?"/api/admin/restore":"/api/admin/revoke",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({deviceId:d.id})
+     });
 
-     try{
-      await adminApi("/api/admin/restore",{
-       method:"POST",
-       headers:{"Content-Type":"application/json"},
-       body:JSON.stringify({deviceId:d.id})
-      });
+     await refreshDevices();
+     message($("adminStatus"),restoring
+      ?"החסימה הוסרה. יש להתחבר מחדש מהמכשיר."
+      :"הגישה למכשיר בוטלה");
 
-      await refreshDevices();
-      message($("adminStatus"),"החסימה הוסרה. יש להתחבר מחדש מהמכשיר.");
+    }catch(e){
+     message($("adminStatus"),e.message,true);
+    }
+   };
 
-     }catch(e){
-      btn.disabled=false;
-      message($("adminStatus"),e.message,true);
-     }
-    };
-
-    card.append(btn);
-
-   }else{
-    const btn=document.createElement("button");
-    btn.className="ghost";
-    btn.textContent="ביטול גישה למכשיר";
-
-    btn.onclick=async()=>{
-     if(!confirm("לבטל את הגישה של המכשיר הזה?"))return;
-
-     try{
-      await adminApi("/api/admin/revoke",{
-       method:"POST",
-       headers:{"Content-Type":"application/json"},
-       body:JSON.stringify({deviceId:d.id})
-      });
-
-      await refreshDevices();
-      message($("adminStatus"),"הגישה למכשיר בוטלה");
-
-     }catch(e){
-      message($("adminStatus"),e.message,true);
-     }
-    };
-
-    card.append(btn);
-   }
-
+   card.append(btn);
    list.append(card);
   }
 
