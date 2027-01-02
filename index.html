@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -21,6 +22,109 @@ button.danger{background:#3a2427;color:#f0c4c7;border-color:#75464b}
 .time{color:var(--blue)}
 .links a.sheet{color:#9fc3ce;border-color:#49616a}
 input:focus,select:focus{border-color:var(--accent-light)}
+
+
+/* ===== KARATE DAILY · Mobile-first portal refresh ===== */
+:root{
+  --accent:#c94b50;
+  --accent-strong:#a9363d;
+  --accent-soft:rgba(201,75,80,.13);
+  --surface:#17191d;
+  --surface-raised:#202329;
+  --surface-soft:#252930;
+  --line:rgba(220,225,232,.10);
+  --muted:#a4aab3;
+  --text:#f4f5f7;
+}
+html{background:#0d0f12;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(165,49,57,.18),transparent 42%),
+    linear-gradient(180deg,#111317 0%,#0d0f12 100%);
+  min-height:100svh;
+  -webkit-tap-highlight-color:transparent;
+}
+main{width:min(620px,100%);padding:18px 14px calc(34px + env(safe-area-inset-bottom));}
+header{margin:8px 0 20px;text-align:right;padding:0 4px}
+.mark{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;color:#e17a7d}
+.mark:before{content:"";width:22px;height:1px;background:#c94b50;display:inline-block}
+header h1{font-size:clamp(27px,7vw,35px);line-height:1.15;margin:10px 0 6px;letter-spacing:-.035em}
+.subtitle{font-size:13px;color:#9da3ad}
+.panel{background:linear-gradient(155deg,rgba(31,34,40,.97),rgba(21,23,27,.98));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.22);margin:12px 0}
+#appPanel>.panel:first-child{padding:14px 15px 10px}
+#appPanel>.panel:first-child .row{align-items:center}
+#welcome{font-size:17px;font-weight:750;margin:7px 0 0!important}
+#appPanel>.panel:first-child .pill{font-size:10px;padding:4px 9px;background:rgba(201,75,80,.10);border-color:rgba(225,122,125,.35);color:#ee999b}
+#logoutBtn{font-size:12px;min-height:36px;padding:7px 11px;border-radius:10px}
+#tabs{gap:7px;padding:13px 0 3px;margin:0 -1px;scrollbar-width:none}
+#tabs::-webkit-scrollbar,nav::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;min-width:fit-content;padding:9px 15px;min-height:39px;border-radius:11px;font-size:13px;background:#252930;border:1px solid #373c45;color:#c6cbd2}
+#tabs button.active{background:var(--accent);border-color:#e17a7d;color:white;box-shadow:0 5px 16px rgba(201,75,80,.20)}
+#scheduleArea{padding:16px 13px 18px;overflow:hidden}
+#scheduleArea>.row{padding:1px 3px;align-items:center}
+#scheduleTitle{font-size:19px;margin:0;font-weight:800}
+#clock{text-align:right;font-size:12px;margin:6px 3px 13px;color:#8f97a2}
+#next{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:6px;
+  min-height:104px;margin:0 0 17px;padding:15px 16px;
+  border:1px solid rgba(225,122,125,.25);border-radius:16px;
+  background:linear-gradient(120deg,rgba(116,35,42,.30),rgba(37,31,36,.95) 68%);
+  color:#f6e9e9;font-size:15px;font-weight:700;line-height:1.65;
+}
+#next:before{content:"האימון הקרוב";font-size:10px;letter-spacing:.08em;color:#e58b8e;font-weight:800}
+#next:after{content:"🥋";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:30px;opacity:.85}
+#days{display:flex;gap:6px;padding:2px 0 13px;margin:0;overflow-x:auto;scrollbar-width:none}
+#days button{flex:1 0 39px;min-width:39px;min-height:42px;padding:8px 4px;border-radius:11px;font-size:12px;background:#22262c;border:1px solid #343a43;color:#b8bec7}
+#days button.active{background:#f0dfe0;color:#70272d;border-color:#f0dfe0;font-weight:850;box-shadow:0 4px 13px rgba(0,0,0,.18)}
+#dayHeading{display:flex;align-items:center;gap:8px;font-size:16px;margin:2px 3px 10px;font-weight:800}
+#dayHeading:before{content:"";width:3px;height:17px;border-radius:3px;background:var(--accent)}
+#sessions{display:grid;gap:9px}
+.session{
+  grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;
+  margin:0;padding:13px 13px;border-radius:15px;
+  background:linear-gradient(145deg,#20242a,#191c21);
+  border:1px solid rgba(220,225,232,.08);
+  transition:border-color .18s ease,background .18s ease;
+}
+.session.now{border-color:rgba(225,122,125,.58);background:linear-gradient(145deg,rgba(115,39,46,.24),#1d2025);box-shadow:inset 3px 0 0 var(--accent)}
+.session strong{display:block;font-size:15px;line-height:1.35;font-weight:800}
+.time{font-size:12px;color:#9eb7c0;margin-top:5px;font-weight:650;letter-spacing:.02em}
+.session .muted{font-size:11px;margin-top:5px;color:#9299a3}
+.links{display:flex;flex-direction:column;gap:6px;min-width:104px}
+.links a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:39px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#d85a5e,#ad3840);border:1px solid #df777a;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(157,43,51,.16)}
+.links a.sheet{background:#252e34;border-color:#465b64;color:#b9d3db;box-shadow:none}
+.links a:active,button:active{transform:scale(.98)}
+button{background:linear-gradient(135deg,#d85a5e,#ad3840);border-color:#df777a;color:#fff;border-radius:12px;box-shadow:0 4px 13px rgba(157,43,51,.13)}
+button.secondary{background:#272c33;border-color:#414852;color:#e0e3e8;box-shadow:none}
+button.ghost{background:transparent;border-color:#594047;color:#e58b8e;box-shadow:none}
+button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:none}
+#loginPanel{margin-top:24px;padding:20px}
+#loginPanel h2{font-size:21px}
+#loginPanel input{min-height:48px;border-radius:12px;background:#111419}
+#loginBtn{min-height:49px;font-size:15px}
+#adminAccessPanel{border-color:rgba(201,75,80,.22)}
+.admin-section{background:#15181d;border-color:var(--line)}
+@media(max-width:560px){
+  main{padding:14px 11px calc(28px + env(safe-area-inset-bottom))}
+  header{margin:7px 0 16px;padding:0 3px}
+  .panel{padding:14px;border-radius:18px}
+  #scheduleArea{padding:14px 11px 16px}
+  .session{grid-template-columns:minmax(0,1fr) auto;padding:12px 10px;gap:8px}
+  .links{min-width:94px}
+  .links a{font-size:11px;padding:7px 8px;min-height:37px}
+  .session strong{font-size:14px}
+  .time{font-size:12px}
+  #next{padding:13px 14px 13px 53px;min-height:100px;font-size:14px}
+  #next:after{left:12px;font-size:26px}
+}
+@media(max-width:360px){
+  .session{grid-template-columns:1fr;gap:10px}
+  .links{display:grid;grid-template-columns:1fr 1fr;min-width:0}
+  .links a{white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
 </style></head><body><main>
 <header><div class="mark" id="adminSecretTrigger" role="button" tabindex="0" aria-label="כותרת האתר">לוחם שלו S.K.I</div><h1>לוז אימונים שבועי</h1><div class="subtitle">לחיות מתוך עוצמה</div></header>
 
@@ -740,4 +844,6 @@ restore();
 setInterval(()=>{
 if(schedules&&!$("scheduleArea").classList.contains("hidden"))render()
 },15000);
-</script></body></html>
+</script>
+</body>
+</html>
