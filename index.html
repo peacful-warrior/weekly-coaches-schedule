@@ -1,132 +1,262 @@
-
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111214">
 <title>לוחם שלו S.K.I</title>
 <style>
-:root{color-scheme:dark;--bg:#101113;--panel:#191b1e;--panel2:#222428;--line:#383b40;--text:#f1f2f3;--muted:#a7abb1;--silver:#c7cbd1;--silver2:#e0e3e7;--danger:#c87575}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25282c 0,#101113 52%);color:var(--text);font:16px system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}main{width:min(820px,100%);margin:auto;padding:26px 16px 56px}header{text-align:center;margin:10px 0 26px}.mark{color:var(--silver);font-size:13px;letter-spacing:.22em;font-weight:750}h1{font-size:clamp(28px,6vw,42px);margin:8px 0 4px;font-weight:850}.subtitle{color:var(--muted);font-size:14px}.panel{background:linear-gradient(145deg,#1d2024,#15171a);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px #0005;margin:16px 0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #777d85;border-radius:12px;background:linear-gradient(135deg,#d9dde2,#aeb4bc);color:#17191c;font-weight:750;padding:12px 16px;min-height:44px}button:hover{filter:brightness(1.08)}button:disabled{opacity:.55;cursor:wait}button.secondary{background:#292c31;color:var(--text);border-color:#4b5058}button.ghost{background:transparent;color:var(--silver2);border-color:#555b64}button.danger{background:#3a2427;color:#f0c4c7;border-color:#75464b}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hidden{display:none!important}h2{font-size:21px;margin:0 0 14px}h3{font-size:17px;margin:18px 0 9px}label{font-size:13px;color:var(--muted)}input,select{width:100%;background:#101215;border:1px solid #454a52;border-radius:10px;color:var(--text);padding:12px;margin:6px 0 13px;outline:none}input:focus,select:focus{border-color:#aeb5be}.hint,.muted{color:var(--muted);font-size:13px;line-height:1.6}.error{color:#ffaaa9}#loginStatus,#adminStatus,#adminLoginStatus{min-height:22px;margin-top:8px;font-size:14px}.pill{display:inline-block;border:1px solid #5a6069;border-radius:99px;padding:5px 10px;color:var(--silver2);font-size:12px}#tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}#tabs button{flex:1 1 0;min-width:clamp(78px,calc(100% / var(--tab-count,3)),150px);white-space:nowrap;padding:10px 12px;font-size:14px}#tabs button.active{background:var(--silver2);color:#17191c;border-color:var(--silver2)}#clock{color:var(--muted);text-align:center;font-size:14px;margin:8px 0 14px}#next{background:#24272b;border:1px solid #555b63;border-radius:14px;padding:14px;margin:12px 0 18px;line-height:1.6}nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px}nav button{flex:1;min-width:48px;padding:9px 8px;min-height:40px;font-size:13px}nav button.active{background:var(--silver2);color:#17191c}.session{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#1d2024;border:1px solid #383d44;border-radius:13px;padding:14px;margin:9px 0}.session.now{border-color:#aeb5be;background:#272b30}.time{color:var(--silver2);font-size:14px;margin-top:4px;direction:ltr;text-align:right}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{color:var(--text);text-decoration:none;background:#30343a;border:1px solid #4c525b;border-radius:9px;padding:9px 11px;font-size:13px}.links a.sheet{color:var(--silver2)}.admin-list{display:grid;gap:9px}.device,.tab-admin,.edit-session{background:#202328;border:1px solid #3c4149;border-radius:12px;padding:12px}.device small{display:block;color:var(--muted);margin-top:5px}.device button,.tab-admin button{margin:8px 4px 0 0}.admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.admin-nav button{min-width:0;padding:11px 8px;font-size:14px}.admin-nav button.active{background:var(--silver2);color:#17191c;border-color:var(--silver2)}.admin-section{background:#171a1e;border:1px solid #343941;border-radius:15px;padding:15px;margin-top:12px}.admin-section>h3:first-child{margin-top:0}.admin-help{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-grid .full{grid-column:1/-1}.tab-admin{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tab-actions{display:flex;gap:6px;flex-wrap:wrap}.tab-actions button{padding:8px 10px;min-height:36px;font-size:13px}.edit-session{margin:9px 0}.edit-session .row{margin-bottom:8px}.session-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.session-actions button{padding:7px 10px;min-height:34px;font-size:12px}.form-actions{display:flex;gap:8px;flex-wrap:wrap}.form-actions button{flex:1}@media(max-width:560px){main{padding:17px 11px 40px}.panel{padding:15px}.session{grid-template-columns:1fr}.links a{flex:1;text-align:center}.admin-grid{grid-template-columns:1fr}.admin-grid .full{grid-column:auto}.admin-nav{grid-template-columns:1fr;gap:6px}.admin-nav button{text-align:right}.admin-section{padding:12px}}
-
-/* צבעוניות מעודכנת: אדום יפני וכחול מעושן */
-:root{--accent:#bd4145;--accent-light:#e27678;--blue:#789eaa}
-.mark{color:var(--accent-light)}
-button{border-color:#9f383d;background:linear-gradient(135deg,#d85a5e,#a92f37);color:#fff7f4}
-button.secondary{background:#292c31;color:var(--text);border-color:#4b5058}
-button.ghost{background:transparent;color:var(--accent-light);border-color:#794247}
-button.danger{background:#3a2427;color:#f0c4c7;border-color:#75464b}
-.pill{border-color:#794247;color:var(--accent-light)}
-#tabs button.active,nav button.active,.admin-nav button.active{background:var(--accent);color:#fff7f4;border-color:var(--accent-light)}
-#next{background:linear-gradient(135deg,#2b2023,#242125);border-color:#794247}
-.session.now{border-color:var(--accent-light);background:linear-gradient(135deg,#302124,#252125)}
-.time{color:var(--blue)}
-.links a.sheet{color:#9fc3ce;border-color:#49616a}
-input:focus,select:focus{border-color:var(--accent-light)}
-
-
-/* ===== KARATE DAILY · Mobile-first portal refresh ===== */
 :root{
-  --accent:#c94b50;
-  --accent-strong:#a9363d;
-  --accent-soft:rgba(201,75,80,.13);
-  --surface:#17191d;
-  --surface-raised:#202329;
-  --surface-soft:#252930;
-  --line:rgba(220,225,232,.10);
-  --muted:#a4aab3;
-  --text:#f4f5f7;
+color-scheme:dark;
+--bg:#101113;
+--panel:#191b1e;
+--panel2:#222428;
+--line:#383b40;
+--text:#f1f2f3;
+--muted:#a7abb1;
+--silver:#c7cbd1;
+--silver2:#e0e3e7;
+--danger:#c87575;
+--accent:#c94b50;
+--accent-strong:#a9363d;
+--accent-light:#e27678;
+--blue:#789eaa;
 }
+*{box-sizing:border-box}
 html{background:#0d0f12;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  background:
-    radial-gradient(ellipse at 50% -12%,rgba(165,49,57,.18),transparent 42%),
-    linear-gradient(180deg,#111317 0%,#0d0f12 100%);
-  min-height:100svh;
-  -webkit-tap-highlight-color:transparent;
+margin:0;
+background:
+radial-gradient(ellipse at 50% -12%,rgba(165,49,57,.18),transparent 42%),
+linear-gradient(180deg,#111317 0%,#0d0f12 100%);
+color:var(--text);
+font:16px system-ui,-apple-system,"Segoe UI",sans-serif;
+min-height:100svh;
+-webkit-tap-highlight-color:transparent;
 }
-main{width:min(620px,100%);padding:18px 14px calc(34px + env(safe-area-inset-bottom));}
+main{width:min(620px,100%);margin:auto;padding:18px 14px calc(34px + env(safe-area-inset-bottom))}
 header{margin:8px 0 20px;text-align:right;padding:0 4px}
-.mark{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;color:#e17a7d}
+.mark{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;color:#e17a7d;font-weight:750}
 .mark:before{content:"";width:22px;height:1px;background:#c94b50;display:inline-block}
-header h1{font-size:clamp(27px,7vw,35px);line-height:1.15;margin:10px 0 6px;letter-spacing:-.035em}
+header h1{font-size:clamp(27px,7vw,35px);line-height:1.15;margin:10px 0 6px;letter-spacing:-.035em;font-weight:850}
 .subtitle{font-size:13px;color:#9da3ad}
-.panel{background:linear-gradient(155deg,rgba(31,34,40,.97),rgba(21,23,27,.98));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.22);margin:12px 0}
-#appPanel>.panel:first-child{padding:14px 15px 10px}
-#appPanel>.panel:first-child .row{align-items:center}
-#welcome{font-size:17px;font-weight:750;margin:7px 0 0!important}
-#appPanel>.panel:first-child .pill{font-size:10px;padding:4px 9px;background:rgba(201,75,80,.10);border-color:rgba(225,122,125,.35);color:#ee999b}
-#logoutBtn{font-size:12px;min-height:36px;padding:7px 11px;border-radius:10px}
-#tabs{gap:7px;padding:13px 0 3px;margin:0 -1px;scrollbar-width:none}
+.panel{
+background:linear-gradient(155deg,rgba(31,34,40,.97),rgba(21,23,27,.98));
+border:1px solid rgba(220,225,232,.10);
+border-radius:20px;
+padding:16px;
+box-shadow:0 12px 34px rgba(0,0,0,.22);
+margin:12px 0
+}
+button,input,select{font:inherit}
+button{
+cursor:pointer;
+border:1px solid #df777a;
+border-radius:12px;
+background:linear-gradient(135deg,#d85a5e,#ad3840);
+color:#fff;
+font-weight:750;
+padding:12px 16px;
+min-height:44px;
+box-shadow:0 4px 13px rgba(157,43,51,.13)
+}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.55;cursor:wait}
+button.secondary{background:#272c33;border-color:#414852;color:#e0e3e8;box-shadow:none}
+button.ghost{background:transparent;border-color:#594047;color:#e58b8e;box-shadow:none}
+button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hidden{display:none!important}
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:17px;margin:18px 0 9px}
+label{font-size:13px;color:var(--muted)}
+input,select{
+width:100%;
+background:#101215;
+border:1px solid #454a52;
+border-radius:10px;
+color:var(--text);
+padding:12px;
+margin:6px 0 13px;
+outline:none
+}
+input:focus,select:focus{border-color:var(--accent-light)}
+.hint,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.error{color:#ffaaa9}
+#loginStatus,#adminStatus,#adminLoginStatus{min-height:22px;margin-top:8px;font-size:14px}
+.pill{display:inline-block;border:1px solid #794247;border-radius:99px;padding:5px 10px;color:var(--accent-light);font-size:12px}
+#tabs{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:13px 0 3px;
+margin:0 -1px;
+scrollbar-width:none
+}
 #tabs::-webkit-scrollbar,nav::-webkit-scrollbar{display:none}
-#tabs button{flex:0 0 auto;min-width:fit-content;padding:9px 15px;min-height:39px;border-radius:11px;font-size:13px;background:#252930;border:1px solid #373c45;color:#c6cbd2}
-#tabs button.active{background:var(--accent);border-color:#e17a7d;color:white;box-shadow:0 5px 16px rgba(201,75,80,.20)}
-#scheduleArea{padding:16px 13px 18px;overflow:hidden}
-#scheduleArea>.row{padding:1px 3px;align-items:center}
-#scheduleTitle{font-size:19px;margin:0;font-weight:800}
+#tabs button{
+flex:0 0 auto;
+min-width:fit-content;
+padding:9px 15px;
+min-height:39px;
+border-radius:11px;
+font-size:13px;
+background:#252930;
+border:1px solid #373c45;
+color:#c6cbd2
+}
+#tabs button.active{
+background:var(--accent);
+border-color:#e17a7d;
+color:white;
+box-shadow:0 5px 16px rgba(201,75,80,.20)
+}
 #clock{text-align:right;font-size:12px;margin:6px 3px 13px;color:#8f97a2}
 #next{
-  position:relative;overflow:hidden;
-  display:flex;flex-direction:column;gap:6px;
-  min-height:104px;margin:0 0 17px;padding:15px 16px;
-  border:1px solid rgba(225,122,125,.25);border-radius:16px;
-  background:linear-gradient(120deg,rgba(116,35,42,.30),rgba(37,31,36,.95) 68%);
-  color:#f6e9e9;font-size:15px;font-weight:700;line-height:1.65;
+position:relative;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+gap:6px;
+min-height:104px;
+margin:0 0 17px;
+padding:15px 16px;
+border:1px solid rgba(225,122,125,.25);
+border-radius:16px;
+background:linear-gradient(120deg,rgba(116,35,42,.30),rgba(37,31,36,.95) 68%);
+color:#f6e9e9;
+font-size:15px;
+font-weight:700;
+line-height:1.65
 }
 #next:before{content:"האימון הקרוב";font-size:10px;letter-spacing:.08em;color:#e58b8e;font-weight:800}
 #next:after{content:"🥋";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:30px;opacity:.85}
-#days{display:flex;gap:6px;padding:2px 0 13px;margin:0;overflow-x:auto;scrollbar-width:none}
-#days button{flex:1 0 39px;min-width:39px;min-height:42px;padding:8px 4px;border-radius:11px;font-size:12px;background:#22262c;border:1px solid #343a43;color:#b8bec7}
-#days button.active{background:#f0dfe0;color:#70272d;border-color:#f0dfe0;font-weight:850;box-shadow:0 4px 13px rgba(0,0,0,.18)}
+nav{display:flex;gap:6px;padding:2px 0 13px;margin:0;overflow-x:auto;scrollbar-width:none}
+nav button{
+flex:1 0 39px;
+min-width:39px;
+min-height:42px;
+padding:8px 4px;
+border-radius:11px;
+font-size:12px;
+background:#22262c;
+border:1px solid #343a43;
+color:#b8bec7
+}
+nav button.active{
+background:#f0dfe0;
+color:#70272d;
+border-color:#f0dfe0;
+font-weight:850;
+box-shadow:0 4px 13px rgba(0,0,0,.18)
+}
 #dayHeading{display:flex;align-items:center;gap:8px;font-size:16px;margin:2px 3px 10px;font-weight:800}
 #dayHeading:before{content:"";width:3px;height:17px;border-radius:3px;background:var(--accent)}
 #sessions{display:grid;gap:9px}
 .session{
-  grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;
-  margin:0;padding:13px 13px;border-radius:15px;
-  background:linear-gradient(145deg,#20242a,#191c21);
-  border:1px solid rgba(220,225,232,.08);
-  transition:border-color .18s ease,background .18s ease;
+display:grid;
+grid-template-columns:minmax(0,1fr) auto;
+gap:10px;
+align-items:center;
+margin:0;
+padding:13px;
+border-radius:15px;
+background:linear-gradient(145deg,#20242a,#191c21);
+border:1px solid rgba(220,225,232,.08);
+transition:border-color .18s ease,background .18s ease
 }
-.session.now{border-color:rgba(225,122,125,.58);background:linear-gradient(145deg,rgba(115,39,46,.24),#1d2025);box-shadow:inset 3px 0 0 var(--accent)}
+.session.now{
+border-color:rgba(225,122,125,.58);
+background:linear-gradient(145deg,rgba(115,39,46,.24),#1d2025);
+box-shadow:inset 3px 0 0 var(--accent)
+}
 .session strong{display:block;font-size:15px;line-height:1.35;font-weight:800}
-.time{font-size:12px;color:#9eb7c0;margin-top:5px;font-weight:650;letter-spacing:.02em}
+.time{font-size:12px;color:#9eb7c0;margin-top:5px;font-weight:650;letter-spacing:.02em;direction:ltr;text-align:right}
 .session .muted{font-size:11px;margin-top:5px;color:#9299a3}
 .links{display:flex;flex-direction:column;gap:6px;min-width:104px}
-.links a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:39px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#d85a5e,#ad3840);border:1px solid #df777a;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(157,43,51,.16)}
+.links a{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:5px;
+min-height:39px;
+padding:8px 10px;
+border-radius:10px;
+background:linear-gradient(135deg,#d85a5e,#ad3840);
+border:1px solid #df777a;
+color:#fff;
+font-size:12px;
+font-weight:800;
+white-space:nowrap;
+text-decoration:none;
+box-shadow:0 4px 12px rgba(157,43,51,.16)
+}
 .links a.sheet{background:#252e34;border-color:#465b64;color:#b9d3db;box-shadow:none}
 .links a:active,button:active{transform:scale(.98)}
-button{background:linear-gradient(135deg,#d85a5e,#ad3840);border-color:#df777a;color:#fff;border-radius:12px;box-shadow:0 4px 13px rgba(157,43,51,.13)}
-button.secondary{background:#272c33;border-color:#414852;color:#e0e3e8;box-shadow:none}
-button.ghost{background:transparent;border-color:#594047;color:#e58b8e;box-shadow:none}
-button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:none}
 #loginPanel{margin-top:24px;padding:20px}
 #loginPanel h2{font-size:21px}
 #loginPanel input{min-height:48px;border-radius:12px;background:#111419}
 #loginBtn{min-height:49px;font-size:15px}
 #adminAccessPanel{border-color:rgba(201,75,80,.22)}
 .admin-section{background:#15181d;border-color:var(--line)}
+.admin-list{display:grid;gap:9px}
+.device,.tab-admin,.edit-session{background:#202328;border:1px solid #3c4149;border-radius:12px;padding:12px}
+.device small{display:block;color:var(--muted);margin-top:5px}
+.device button,.tab-admin button{margin:8px 4px 0 0}
+.admin-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.admin-nav button{min-width:0;padding:11px 8px;font-size:14px}
+.admin-nav button.active{background:var(--accent);color:white;border-color:var(--accent-light)}
+.admin-section{background:#15181d;border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:12px}
+.admin-section>h3:first-child{margin-top:0}
+.admin-help{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.6}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-grid .full{grid-column:1/-1}
+.tab-admin{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tab-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tab-actions button{padding:8px 10px;min-height:36px;font-size:13px}
+.edit-session{margin:9px 0}
+.edit-session .row{margin-bottom:8px}
+.session-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.session-actions button{padding:7px 10px;min-height:34px;font-size:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap}
+.form-actions button{flex:1}
 @media(max-width:560px){
-  main{padding:14px 11px calc(28px + env(safe-area-inset-bottom))}
-  header{margin:7px 0 16px;padding:0 3px}
-  .panel{padding:14px;border-radius:18px}
-  #scheduleArea{padding:14px 11px 16px}
-  .session{grid-template-columns:minmax(0,1fr) auto;padding:12px 10px;gap:8px}
-  .links{min-width:94px}
-  .links a{font-size:11px;padding:7px 8px;min-height:37px}
-  .session strong{font-size:14px}
-  .time{font-size:12px}
-  #next{padding:13px 14px 13px 53px;min-height:100px;font-size:14px}
-  #next:after{left:12px;font-size:26px}
+main{padding:14px 11px calc(28px + env(safe-area-inset-bottom))}
+header{margin:7px 0 16px;padding:0 3px}
+.panel{padding:14px;border-radius:18px}
+#scheduleArea{padding:14px 11px 16px}
+.session{grid-template-columns:minmax(0,1fr) auto;padding:12px 10px;gap:8px}
+.links{min-width:94px}
+.links a{font-size:11px;padding:7px 8px;min-height:37px}
+.session strong{font-size:14px}
+.time{font-size:12px}
+#next{padding:13px 14px 13px 53px;min-height:100px;font-size:14px}
+#next:after{left:12px;font-size:26px}
+.admin-grid{grid-template-columns:1fr}
+.admin-grid .full{grid-column:auto}
+.admin-nav{grid-template-columns:1fr;gap:6px}
+.admin-nav button{text-align:right}
+.admin-section{padding:12px}
 }
 @media(max-width:360px){
-  .session{grid-template-columns:1fr;gap:10px}
-  .links{display:grid;grid-template-columns:1fr 1fr;min-width:0}
-  .links a{white-space:normal;text-align:center}
+.session{grid-template-columns:1fr;gap:10px}
+.links{display:grid;grid-template-columns:1fr 1fr;min-width:0}
+.links a{white-space:normal;text-align:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
 
-</style></head><body><main>
-<header><div class="mark" id="adminSecretTrigger" role="button" tabindex="0" aria-label="כותרת האתר">לוחם שלו S.K.I</div><h1>לוז אימונים שבועי</h1><div class="subtitle">לחיות מתוך עוצמה</div></header>
+<header>
+<div class="mark" id="adminSecretTrigger" role="button" tabindex="0" aria-label="כותרת האתר">לוחם שלו S.K.I</div>
+<h1>לוז אימונים שבועי</h1>
+<div class="subtitle">לחיות מתוך עוצמה</div>
+</header>
 
 <section id="loginPanel" class="panel">
 <h2>כניסת מאמנים</h2>
@@ -158,7 +288,11 @@ button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:n
 </div>
 
 <div id="adminAccessPanel" class="panel hidden">
-<div class="row"><h2 style="margin:0">ניהול מערכת</h2><button id="closeAdminPanelBtn" class="ghost">סגור ניהול</button></div>
+<div class="row">
+<h2 style="margin:0">ניהול מערכת</h2>
+<button id="closeAdminPanelBtn" class="ghost">סגור ניהול</button>
+</div>
+
 <div id="adminLoginArea" class="hidden" style="margin-top:14px">
 <label for="adminPassword">סיסמת מנהל</label>
 <input id="adminPassword" type="password" autocomplete="current-password" placeholder="סיסמת מנהל">
@@ -167,7 +301,13 @@ button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:n
 </div>
 
 <div id="adminArea" class="hidden" style="margin-top:16px">
-<div class="row"><span class="pill">הרשאת מנהל פעילה במכשיר זה</span><div class="row"><button id="closeAdminPanelBtnInner" class="ghost">סגור ניהול</button><button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button></div></div>
+<div class="row">
+<span class="pill">הרשאת מנהל פעילה במכשיר זה</span>
+<div class="row">
+<button id="closeAdminPanelBtnInner" class="ghost">סגור ניהול</button>
+<button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button>
+</div>
+</div>
 
 <div class="admin-nav" role="tablist" aria-label="אזורי ניהול">
 <button type="button" class="active" role="tab" aria-selected="true" data-admin-section="boards">לוחות ואימונים</button>
@@ -210,51 +350,107 @@ button.danger{background:#3a2427;border-color:#75464b;color:#f0c4c7;box-shadow:n
 <button id="refreshDevicesBtn" class="secondary" style="width:100%">רענון רשימת מכשירים</button>
 <div id="deviceList" class="admin-list" style="margin-top:10px"></div>
 </section>
+
 <div id="adminStatus" role="status" aria-live="polite"></div>
-</div></div></section></main>
+</div>
+</div>
+</section>
+
+</main>
 
 <script>
-const API="https://karate-daily-api.noamblanka10.workers.dev",$=id=>document.getElementById(id),DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const API="https://karate-daily-api.noamblanka10.workers.dev",
+$=id=>document.getElementById(id),
+DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
 
-let token=localStorage.getItem("kd_token")||"",adminToken=localStorage.getItem("kd_admin_token")||"",schedules={},tabs=[],selectedCoach="all",selectedDay=null,editingDay=0;
+let token=localStorage.getItem("kd_token")||"",
+adminToken=localStorage.getItem("kd_admin_token")||"",
+schedules={},
+tabs=[],
+selectedCoach="all",
+selectedDay=null,
+editingDay=0;
 
 let deviceId=localStorage.getItem("kd_device_id");
-if(!deviceId){deviceId=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("kd_device_id",deviceId)}
+if(!deviceId){
+deviceId=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+localStorage.setItem("kd_device_id",deviceId)
+}
 
-function message(el,text,error=false){el.textContent=text;el.className=error?"error":""}
+function message(el,text,error=false){
+el.textContent=text;
+el.className=error?"error":""
+}
+
 function authHeaders(){return {Authorization:"Bearer "+token}}
 function adminHeaders(){return {"X-Admin-Token":adminToken}}
 
 async function api(path,options={}){
-const res=await fetch(API+path,{cache:"no-store",...options,headers:{...(options.headers||{}),...(token?authHeaders():{})}});
+const res=await fetch(API+path,{
+cache:"no-store",
+...options,
+headers:{...(options.headers||{}),...(token?authHeaders():{})}
+});
 let d;
-try{d=await res.json()}catch{throw Error("השרת החזיר תשובה לא תקינה")}
+try{d=await res.json()}
+catch{throw Error("השרת החזיר תשובה לא תקינה")}
 if(!res.ok||d.success===false)throw Error(d.message||"הפעולה נכשלה");
 return d
 }
 
 async function adminApi(path,options={}){
-const res=await fetch(API+path,{cache:"no-store",...options,headers:{...(options.headers||{}),...(token?authHeaders():{}),...(adminToken?adminHeaders():{})}});
+const res=await fetch(API+path,{
+cache:"no-store",
+...options,
+headers:{
+...(options.headers||{}),
+...(token?authHeaders():{}),
+...(adminToken?adminHeaders():{})
+}
+});
 let d;
-try{d=await res.json()}catch{throw Error("השרת החזיר תשובה לא תקינה")}
+try{d=await res.json()}
+catch{throw Error("השרת החזיר תשובה לא תקינה")}
 if(!res.ok||d.success===false)throw Error(d.message||"הפעולה נכשלה");
 return d
 }
 
-function postJson(path,body){return {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}}
+function postJson(path,body){
+return {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(body)
+}
+}
 
 async function login(){
-const name=$("coachName").value.trim(),password=$("coachPassword").value;
-if(!name||!password){message($("loginStatus"),"יש למלא שם וסיסמה",true);return}
+const name=$("coachName").value.trim(),
+password=$("coachPassword").value;
+
+if(!name||!password){
+message($("loginStatus"),"יש למלא שם וסיסמה",true);
+return
+}
+
 $("loginBtn").disabled=true;
 message($("loginStatus"),"מתחבר...");
+
 try{
-const d=await api("/api/login",{...postJson("",{name,password,deviceId,deviceLabel:navigator.userAgent.slice(0,140)})});
+const d=await api("/api/login",{
+...postJson("",{
+name,
+password,
+deviceId,
+deviceLabel:navigator.userAgent.slice(0,140)
+})
+});
 token=d.token;
 localStorage.setItem("kd_token",token);
 $("coachPassword").value="";
 await loadApp(d.coach||name,d.defaultSchedule||"all")
-}catch(e){message($("loginStatus"),e.message,true)}
+}catch(e){
+message($("loginStatus"),e.message,true)
+}
 finally{$("loginBtn").disabled=false}
 }
 
@@ -263,13 +459,18 @@ try{
 const d=await api("/api/schedules");
 schedules=d.schedules||{};
 tabs=d.tabs||[];
+
 if(!tabs.length)throw Error("לא נמצאו לוחות אימונים בשרת");
+
 $("loginPanel").classList.add("hidden");
 $("appPanel").classList.remove("hidden");
 $("welcome").textContent="שלום, "+name;
+
 selectedCoach=tabs.some(t=>t.id===defaultSchedule)?defaultSchedule:tabs[0].id;
+
 renderTabs();
 showSchedule(selectedCoach)
+
 }catch(e){
 token="";
 localStorage.removeItem("kd_token");
@@ -279,16 +480,32 @@ message($("loginStatus"),e.message,true)
 }
 }
 
-function min(t){const [h,m]=String(t||"0:0").split(":").map(Number);return h*60+m}
+function min(t){
+const [h,m]=String(t||"0:0").split(":").map(Number);
+return h*60+m
+}
+
 function nowParts(){
-const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),get=t=>p.find(x=>x.type===t).value;
-return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday")),minute:Number(get("hour"))*60+Number(get("minute"))}
+const p=new Intl.DateTimeFormat("en-US",{
+timeZone:"Asia/Jerusalem",
+weekday:"short",
+hour:"2-digit",
+minute:"2-digit",
+hourCycle:"h23"
+}).formatToParts(new Date()),
+get=t=>p.find(x=>x.type===t).value;
+
+return {
+day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday")),
+minute:Number(get("hour"))*60+Number(get("minute"))
+}
 }
 
 function renderTabs(){
 const host=$("tabs");
 host.replaceChildren();
 host.style.setProperty("--tab-count",Math.max(1,tabs.length));
+
 for(const t of tabs){
 const b=document.createElement("button");
 b.textContent=t.title;
@@ -298,129 +515,290 @@ host.append(b)
 }
 }
 
-// הלוח הכללי אינו נשמר בנפרד: הוא נבנה בזמן אמת מכל לוחות המאמנים.
-function getScheduleForView(id){
-if(id!=="all")return schedules[id]||{};
-const combined={};
+// ==========================================
+// SHARED GROUP DETECTION
+// ==========================================
+
+// מזהה קבוצות משותפות לפי יום, שם קבוצה ושעות זהים.
+function sessionKey(day,x){
+const clean=v=>String(v||"").trim().replace(/\s+/g," ").toLocaleLowerCase("he");
+return [day,clean(x.name),clean(x.start),clean(x.end)].join("|");
+}
+
+function getSharedSessionInfo(day,session){
+const key=sessionKey(day,session);
+const matches=[];
+
 for(const tab of tabs){
 if(tab.id==="all")continue;
+
+const found=(schedules[tab.id]?.[day]||[]).some(
+x=>sessionKey(day,x)===key
+);
+
+if(found)matches.push(tab.title)
+}
+
+return matches.length>1?matches.join(" + "):null;
+}
+
+// הלוח הכללי מאחד קבוצות שמופיעות בשני לוחות המאמנים.
+function getScheduleForView(id){
+
+if(id!=="all"){
+const own=schedules[id]||{};
+const result={};
+
+for(let day=0;day<7;day++){
+result[day]=(own[day]||[]).map(session=>({
+...session,
+sharedTitle:getSharedSessionInfo(day,session)
+}))
+}
+
+return result
+}
+
+const combined={};
+
+for(const tab of tabs){
+if(tab.id==="all")continue;
+
 const coachSchedule=schedules[tab.id]||{};
+
 for(let day=0;day<7;day++){
 for(const session of coachSchedule[day]||[]){
+
 if(!combined[day])combined[day]=[];
-combined[day].push({...session,sourceTitle:tab.title});
+
+const key=sessionKey(day,session);
+
+const existing=combined[day].find(
+x=>sessionKey(day,x)===key
+);
+
+if(existing){
+existing.sharedTitle=getSharedSessionInfo(day,session);
+existing.coaches=[...(new Set([...(existing.coaches||[]),tab.title]))]
+}else{
+combined[day].push({
+...session,
+sourceTitle:tab.title,
+coaches:[...(session.coaches||[]),tab.title]
+})
 }
 }
 }
+}
+
 for(let day=0;day<7;day++){
-if(combined[day])combined[day].sort((a,b)=>min(a.start)-min(b.start));
+if(combined[day]){
+combined[day].sort((a,b)=>min(a.start)-min(b.start))
 }
-return combined;
 }
+
+return combined
+}
+
+// ==========================================
+// SCHEDULE DISPLAY
+// ==========================================
 
 function showSchedule(id){
 if(!tabs.some(t=>t.id===id))return;
+
 selectedCoach=id;
 selectedDay=null;
+
 renderTabs();
 $("scheduleArea").classList.remove("hidden");
 $("scheduleTitle").textContent=tabs.find(t=>t.id===id)?.title||"לוח אימונים";
+
 render()
 }
 
 function render(){
-const schedule=getScheduleForView(selectedCoach), {day,minute}=nowParts(),view=selectedDay===null?day:selectedDay;
-$("clock").textContent=new Intl.DateTimeFormat("he-IL",{timeZone:"Asia/Jerusalem",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}).format(new Date());
+
+const schedule=getScheduleForView(selectedCoach);
+const {day,minute}=nowParts();
+const view=selectedDay===null?day:selectedDay;
+
+$("clock").textContent=new Intl.DateTimeFormat("he-IL",{
+timeZone:"Asia/Jerusalem",
+weekday:"long",
+day:"numeric",
+month:"long",
+hour:"2-digit",
+minute:"2-digit"
+}).format(new Date());
 
 let current=null,next=null;
+
 for(let i=0;i<7;i++){
 const k=(day+i)%7;
+
 for(const x of (schedule[k]||[])){
-if(i===0&&min(x.start)<=minute&&minute<min(x.end))current={x,k};
-if(!next&&(i>0||min(x.start)>minute))next={x,k}
+if(i===0&&min(x.start)<=minute&&minute<min(x.end)){
+current={x,k}
+}
+if(!next&&(i>0||min(x.start)>minute)){
+next={x,k}
+}
 }
 }
 
 const item=current||next;
-$("next").textContent=item?(current?"🥋 אימון מתקיים עכשיו: ":"האימון הבא: ")+DAYS[item.k]+" · "+item.x.start+"–"+item.x.end+" · "+item.x.name+(item.x.sourceTitle?" · "+item.x.sourceTitle:"")+(item.x.coaches?" · "+item.x.coaches.join(" ו"):""):"אין אימונים נוספים השבוע";
+
+$("next").textContent=item?
+(current?"🥋 אימון מתקיים עכשיו: ":"האימון הבא: ")+
+DAYS[item.k]+" · "+item.x.start+"–"+item.x.end+" · "+item.x.name+
+(item.x.sharedTitle?" · "+item.x.sharedTitle:"")+
+(item.x.sourceTitle&&!item.x.sharedTitle?" · "+item.x.sourceTitle:"")+
+(item.x.coaches&&!item.x.sharedTitle?" · "+item.x.coaches.join(" ו"):"")
+:"אין אימונים נוספים השבוע";
 
 $("days").replaceChildren();
+
 DAYS.forEach((d,i)=>{
 const b=document.createElement("button");
 b.textContent=d;
 b.className=i===view?"active":"secondary";
-b.onclick=()=>{selectedDay=i;render()};
+b.onclick=()=>{
+selectedDay=i;
+render()
+};
 $("days").append(b)
 });
 
 $("dayHeading").textContent="יום "+DAYS[view];
+
 const host=$("sessions");
 host.replaceChildren();
+
 const list=schedule[view]||[];
-if(!list.length){host.textContent="אין אימונים ביום הזה";return}
+
+if(!list.length){
+host.textContent="אין אימונים ביום הזה";
+return
+}
 
 for(const x of list){
+
 const row=document.createElement("div");
-row.className="session"+(view===day&&min(x.start)<=minute&&minute<min(x.end)?" now":"");
-const info=document.createElement("div"),name=document.createElement("strong"),time=document.createElement("div");
+row.className="session"+
+(view===day&&min(x.start)<=minute&&minute<min(x.end)?" now":"");
+
+const info=document.createElement("div");
+const name=document.createElement("strong");
+const time=document.createElement("div");
+
 name.textContent=x.name;
 time.className="time";
 time.textContent=x.start+"–"+x.end;
+
 info.append(name,time);
 
-if(x.sourceTitle||x.coaches?.length){
+if(x.sharedTitle||x.sourceTitle||x.coaches?.length){
 const c=document.createElement("div");
 c.className="muted";
-c.textContent=(x.sourceTitle?"לוח: "+x.sourceTitle:"מאמן קבוע")+(x.coaches?.length?" · "+x.coaches.join(" ו"):"");
+c.textContent=x.sharedTitle?
+"קבוצה משותפת: "+x.sharedTitle:
+(x.sourceTitle?
+"לוח: "+x.sourceTitle:
+(x.coaches?.length?x.coaches.join(" ו"):"מאמן קבוע"));
 info.append(c)
 }
+
 row.append(info);
 
 const links=document.createElement("div");
 links.className="links";
+
 if(x.url){
 const a=document.createElement("a");
-a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="נוכחות ↗";
+a.href=x.url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent="נוכחות ↗";
 links.append(a)
 }
+
 if(x.sheetUrl){
 const a=document.createElement("a");
-a.href=x.sheetUrl;a.target="_blank";a.rel="noopener noreferrer";a.className="sheet";a.textContent="Google Sheets ↗";
+a.href=x.sheetUrl;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.className="sheet";
+a.textContent="Google Sheets ↗";
 links.append(a)
 }
+
 row.append(links);
 host.append(row)
 }
 }
 
+// ==========================================
+// REFRESH AND LOGOUT
+// ==========================================
+
 async function refreshSchedules(){
 const d=await api("/api/schedules");
 tabs=d.tabs||[];
 schedules=d.schedules||{};
-if(!tabs.some(t=>t.id===selectedCoach))selectedCoach=tabs[0]?.id||"all";
+
+if(!tabs.some(t=>t.id===selectedCoach)){
+selectedCoach=tabs[0]?.id||"all"
+}
+
 renderTabs();
+
 if(tabs.length)showSchedule(selectedCoach);
-if(!$("adminArea").classList.contains("hidden"))await refreshAdminLists()
+
+if(!$("adminArea").classList.contains("hidden")){
+await refreshAdminLists()
+}
 }
 
 async function logout(){
 try{await api("/api/logout",{method:"POST"})}catch{}
-token="";adminToken="";schedules={};
+
+token="";
+adminToken="";
+schedules={};
+
 localStorage.removeItem("kd_token");
 localStorage.removeItem("kd_admin_token");
+
 $("adminArea").classList.add("hidden");
 $("appPanel").classList.add("hidden");
 $("loginPanel").classList.remove("hidden");
+
 message($("loginStatus"),"התנתקת מהמערכת")
 }
 
 $("loginBtn").onclick=login;
-$("coachPassword").onkeydown=e=>{if(e.key==="Enter")login()};
+$("coachPassword").onkeydown=e=>{
+if(e.key==="Enter")login()
+};
 $("logoutBtn").onclick=logout;
 
+// ==========================================
+// ADMIN PANEL
+// ==========================================
+
 function setAdminSection(name){
-const sections={boards:"adminSectionBoards",coaches:"adminSectionCoaches",devices:"adminSectionDevices"};
-for(const [key,id] of Object.entries(sections)){$(id).classList.toggle("hidden",key!==name)}
+
+const sections={
+boards:"adminSectionBoards",
+coaches:"adminSectionCoaches",
+devices:"adminSectionDevices"
+};
+
+for(const [key,id] of Object.entries(sections)){
+$(id).classList.toggle("hidden",key!==name)
+}
+
 document.querySelectorAll("[data-admin-section]").forEach(b=>{
 const active=b.dataset.adminSection===name;
 b.classList.toggle("active",active);
@@ -429,54 +807,76 @@ b.setAttribute("aria-selected",String(active))
 })
 }
 
-document.querySelectorAll("[data-admin-section]").forEach(b=>b.addEventListener("click",()=>setAdminSection(b.dataset.adminSection)));
+document.querySelectorAll("[data-admin-section]").forEach(b=>{
+b.addEventListener("click",()=>setAdminSection(b.dataset.adminSection))
+});
 
 function openAdminAccess(){
-  $("adminAccessPanel").classList.remove("hidden");
-  if(adminToken){
-    $("adminLoginArea").classList.add("hidden");
-    $("adminArea").classList.remove("hidden");
-    setAdminSection("boards");
-    refreshAdminLists();
-  }else{
-    $("adminArea").classList.add("hidden");
-    $("adminLoginArea").classList.remove("hidden");
-  }
-}
+$("adminAccessPanel").classList.remove("hidden");
 
-function closeAdminAccess(){
-  $("adminAccessPanel").classList.add("hidden");
-  $("adminLoginArea").classList.add("hidden");
-  $("adminArea").classList.add("hidden");
-}
-
-async function adminLogin(){
-const password=$("adminPassword").value;
-if(!password){message($("adminLoginStatus"),"יש להזין סיסמת מנהל",true);return}
-$("adminLoginBtn").disabled=true;
-message($("adminLoginStatus"),"מאמת...");
-try{
-const d=await api("/api/admin/login",postJson("",{password}));
-adminToken=d.adminToken;
-localStorage.setItem("kd_admin_token",adminToken);
-$("adminPassword").value="";
+if(adminToken){
 $("adminLoginArea").classList.add("hidden");
 $("adminArea").classList.remove("hidden");
 setAdminSection("boards");
+refreshAdminLists()
+}else{
+$("adminArea").classList.add("hidden");
+$("adminLoginArea").classList.remove("hidden")
+}
+}
+
+function closeAdminAccess(){
+$("adminAccessPanel").classList.add("hidden");
+$("adminLoginArea").classList.add("hidden");
+$("adminArea").classList.add("hidden")
+}
+
+async function adminLogin(){
+
+const password=$("adminPassword").value;
+
+if(!password){
+message($("adminLoginStatus"),"יש להזין סיסמת מנהל",true);
+return
+}
+
+$("adminLoginBtn").disabled=true;
+message($("adminLoginStatus"),"מאמת...");
+
+try{
+const d=await api("/api/admin/login",postJson("",{password}));
+
+adminToken=d.adminToken;
+localStorage.setItem("kd_admin_token",adminToken);
+
+$("adminPassword").value="";
+$("adminLoginArea").classList.add("hidden");
+$("adminArea").classList.remove("hidden");
+
+setAdminSection("boards");
 await refreshAdminLists();
+
 message($("adminStatus"),"מצב מנהל פעיל")
-}catch(e){message($("adminLoginStatus"),e.message,true)}
-finally{$("adminLoginBtn").disabled=false}
+
+}catch(e){
+message($("adminLoginStatus"),e.message,true)
+}
+finally{
+$("adminLoginBtn").disabled=false
+}
 }
 
 async function checkAdmin(){
 if(!adminToken)return;
+
 try{
 await adminApi("/api/admin/me");
+
 // משאירים את הרשאת המנהל פעילה, אך מסתירים את ממשק הניהול עד לפתיחה המכוונת.
 $("adminArea").classList.add("hidden");
 $("adminLoginArea").classList.add("hidden");
-$("adminAccessPanel").classList.add("hidden");
+$("adminAccessPanel").classList.add("hidden")
+
 }catch{
 adminToken="";
 localStorage.removeItem("kd_admin_token");
@@ -484,53 +884,108 @@ $("adminArea").classList.add("hidden")
 }
 }
 
-function refreshSelects(){
-const edit=$("editTabSelect"),oldEdit=edit.value;
-edit.replaceChildren();
-const editableTabs=tabs.filter(t=>t.id!=="all");
-for(const t of editableTabs){
-const o=document.createElement("option");o.value=t.id;o.textContent=t.title;edit.append(o)
-}
-if(editableTabs.some(t=>t.id===oldEdit))edit.value=oldEdit;
-else if(editableTabs.length)edit.value=editableTabs[0].id;
+// ==========================================
+// ADMIN SELECTS AND LISTS
+// ==========================================
 
-const def=$("defaultScheduleSelect"),oldDef=def.value;
+function refreshSelects(){
+
+const edit=$("editTabSelect");
+const oldEdit=edit.value;
+
+edit.replaceChildren();
+
+const editableTabs=tabs.filter(t=>t.id!=="all");
+
+for(const t of editableTabs){
+const o=document.createElement("option");
+o.value=t.id;
+o.textContent=t.title;
+edit.append(o)
+}
+
+if(editableTabs.some(t=>t.id===oldEdit)){
+edit.value=oldEdit
+}else if(editableTabs.length){
+edit.value=editableTabs[0].id
+}
+
+const def=$("defaultScheduleSelect");
+const oldDef=def.value;
+
 def.replaceChildren();
-for(const t of tabs){const o=document.createElement("option");o.value=t.id;o.textContent=t.title;def.append(o)}
-if(tabs.some(t=>t.id===oldDef))def.value=oldDef;
+
+for(const t of tabs){
+const o=document.createElement("option");
+o.value=t.id;
+o.textContent=t.title;
+def.append(o)
+}
+
+if(tabs.some(t=>t.id===oldDef)){
+def.value=oldDef
+}
 }
 
 async function refreshAdminLists(){
+
 const d=await adminApi("/api/admin/tabs");
 const all=d.tabs||[];
 const host=$("tabAdminList");
+
 host.replaceChildren();
 
 for(let i=0;i<all.length;i++){
-const t=all[i],card=document.createElement("div");
+
+const t=all[i];
+const card=document.createElement("div");
+
 card.className="tab-admin";
+
 if(t.id==="all"){
-const title=document.createElement("strong");title.textContent=t.title+" · נבנה אוטומטית מלוחות המאמנים";
-card.append(title);host.append(card);continue;
+const title=document.createElement("strong");
+title.textContent=t.title+" · נבנה אוטומטית מלוחות המאמנים";
+card.append(title);
+host.append(card);
+continue
 }
+
 const title=document.createElement("strong");
 title.textContent=t.title+(t.is_visible?"":" · מוסתר");
+
 const actions=document.createElement("div");
 actions.className="tab-actions";
+
 const add=(label,fn,cls="secondary")=>{
 const b=document.createElement("button");
-b.textContent=label;b.className=cls;b.onclick=fn;actions.append(b)
+b.textContent=label;
+b.className=cls;
+b.onclick=fn;
+actions.append(b)
 };
+
 add("שינוי שם",()=>renameTab(t));
-add(t.is_visible?"הסתרה":"הצגה",()=>tabAction({action:"visibility",id:t.id,isVisible:!t.is_visible}));
+
+add(
+t.is_visible?"הסתרה":"הצגה",
+()=>tabAction({action:"visibility",id:t.id,isVisible:!t.is_visible})
+);
+
 add("↑",()=>moveTab(all,i,-1));
 add("↓",()=>moveTab(all,i,1));
-if(t.id!=="all")add("מחיקה",()=>deleteTab(t),"danger");
+
+add("מחיקה",()=>deleteTab(t),"danger");
+
 card.append(title,actions);
 host.append(card)
 }
+
 refreshSelects();
-if(!tabs.some(t=>t.id===$("editTabSelect").value))$("editTabSelect").value=tabs[0]?.id||"";
+
+if(!tabs.some(t=>t.id===$("editTabSelect").value)){
+$("editTabSelect").value=tabs[0]?.id||""
+}
+
 renderEditor();
 await refreshDevices()
 }
@@ -541,7 +996,9 @@ await adminApi("/api/admin/tabs",postJson("",body));
 await refreshSchedules();
 await refreshAdminLists();
 message($("adminStatus"),"הלוחות עודכנו")
-}catch(e){message($("adminStatus"),e.message,true)}
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 }
 
 async function renameTab(t){
@@ -556,65 +1013,136 @@ await tabAction({action:"delete",id:t.id})
 }
 
 async function moveTab(list,index,delta){
+
 const other=index+delta;
 if(other<0||other>=list.length)return;
+
 try{
-await adminApi("/api/admin/tabs",postJson("",{action:"order",id:list[index].id,sortOrder:list[other].sort_order}));
-await adminApi("/api/admin/tabs",postJson("",{action:"order",id:list[other].id,sortOrder:list[index].sort_order}));
+await adminApi("/api/admin/tabs",postJson("",{
+action:"order",
+id:list[index].id,
+sortOrder:list[other].sort_order
+}));
+
+await adminApi("/api/admin/tabs",postJson("",{
+action:"order",
+id:list[other].id,
+sortOrder:list[index].sort_order
+}));
+
 await refreshSchedules();
 await refreshAdminLists()
-}catch(e){message($("adminStatus"),e.message,true)}
+
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 }
 
-function makeId(){return "tab_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
+function makeId(){
+return "tab_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)
+}
 
 async function addTab(){
+
 const title=$("newTabTitle").value.trim();
-if(!title){message($("adminStatus"),"יש להזין שם ללוח",true);return}
-try{
-await adminApi("/api/admin/tabs",postJson("",{action:"add",id:makeId(),title}));
-$("newTabTitle").value="";
-await refreshSchedules();
-await refreshAdminLists();
-message($("adminStatus"),"הלוח החדש נוסף")
-}catch(e){message($("adminStatus"),e.message,true)}
+
+if(!title){
+message($("adminStatus"),"יש להזין שם ללוח",true);
+return
 }
 
+try{
+await adminApi("/api/admin/tabs",postJson("",{
+action:"add",
+id:makeId(),
+title
+}));
+
+$("newTabTitle").value="";
+
+await refreshSchedules();
+await refreshAdminLists();
+
+message($("adminStatus"),"הלוח החדש נוסף")
+
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
+}
+
+// ==========================================
+// SESSION EDITOR
+// ==========================================
+
 function renderEditor(){
-const id=$("editTabSelect").value,host=$("sessionEditor");
+
+const id=$("editTabSelect").value;
+const host=$("sessionEditor");
+
 host.replaceChildren();
-if(!id){host.textContent="כדי לערוך אימונים, יש להוסיף לוח של מאמן. הלוח הכללי מתעדכן אוטומטית ואינו ניתן לעריכה.";return}
-if(id==="all"){host.textContent="הלוח הכללי נבנה אוטומטית מלוחות המאמנים ואינו ניתן לעריכה.";return}
+
+if(!id){
+host.textContent="כדי לערוך אימונים, יש להוסיף לוח של מאמן. הלוח הכללי מתעדכן אוטומטית ואינו ניתן לעריכה.";
+return
+}
+
+if(id==="all"){
+host.textContent="הלוח הכללי נבנה אוטומטית מלוחות המאמנים ואינו ניתן לעריכה.";
+return
+}
+
 const data=schedules[id]||{};
 const daySelect=document.createElement("select");
+
 daySelect.id="editDaySelect";
+
 DAYS.forEach((d,i)=>{
 const o=document.createElement("option");
-o.value=i;o.textContent=d;daySelect.append(o)
+o.value=i;
+o.textContent=d;
+daySelect.append(o)
 });
+
 daySelect.value=String(editingDay);
-daySelect.onchange=()=>{editingDay=Number(daySelect.value);renderEditor()};
+
+daySelect.onchange=()=>{
+editingDay=Number(daySelect.value);
+renderEditor()
+};
+
 host.append(daySelect);
+
 const list=data[editingDay]||[];
 
 list.forEach((x,index)=>{
+
 const card=document.createElement("div");
 card.className="edit-session";
+
 const title=document.createElement("strong");
 title.textContent=x.start+"–"+x.end+" · "+x.name;
+
 const actions=document.createElement("div");
 actions.className="session-actions";
+
 const edit=document.createElement("button");
-edit.className="secondary";edit.textContent="עריכה";
+edit.className="secondary";
+edit.textContent="עריכה";
 edit.onclick=()=>sessionForm(id,index,x);
+
 const del=document.createElement("button");
-del.className="danger";del.textContent="מחיקה";
+del.className="danger";
+del.textContent="מחיקה";
+
 del.onclick=async()=>{
 if(!confirm("למחוק את האימון הזה?"))return;
+
 const copy=structuredClone(schedules[id]||{});
 copy[editingDay]=(copy[editingDay]||[]).filter((_,i)=>i!==index);
+
 await saveSchedule(id,copy)
 };
+
 actions.append(edit,del);
 card.append(title,actions);
 host.append(card)
@@ -624,68 +1152,109 @@ const add=document.createElement("button");
 add.textContent="הוספת אימון ליום הזה";
 add.style.width="100%";
 add.onclick=()=>sessionForm(id,-1,null);
+
 host.append(add)
 }
 
 function field(label,value,type="text",placeholder=""){
-const wrap=document.createElement("div"),l=document.createElement("label"),i=document.createElement("input");
-l.textContent=label;i.type=type;i.value=value||"";i.placeholder=placeholder;
+
+const wrap=document.createElement("div");
+const l=document.createElement("label");
+const i=document.createElement("input");
+
+l.textContent=label;
+i.type=type;
+i.value=value||"";
+i.placeholder=placeholder;
+
 wrap.append(l,i);
+
 return {wrap,input:i}
 }
 
 function sessionForm(id,index,old){
-const host=$("sessionEditor"),box=document.createElement("div");
+
+const host=$("sessionEditor");
+const box=document.createElement("div");
+
 box.className="edit-session";
+
 const heading=document.createElement("h3");
 heading.textContent=old?"עריכת אימון":"אימון חדש";
+
 const name=field("שם הקבוצה / האימון",old?.name||"","text","שם האימון");
 const start=field("שעת התחלה",old?.start||"","time");
 const end=field("שעת סיום",old?.end||"","time");
 const url=field("קישור נוכחות",old?.url||"","url","https://");
 const sheet=field("קישור Google Sheets (לא חובה)",old?.sheetUrl||"","url","https://");
 const coaches=field("מאמן קבוע (לא חובה)",(old?.coaches||[]).join(", "),"text","שמות מופרדים בפסיק");
-for(const f of [name,start,end,url,sheet,coaches])box.append(f.wrap);
+
+for(const f of [name,start,end,url,sheet,coaches]){
+box.append(f.wrap)
+}
 
 const buttons=document.createElement("div");
 buttons.className="form-actions";
+
 const save=document.createElement("button");
 save.textContent="שמירת אימון";
+
 const cancel=document.createElement("button");
 cancel.textContent="ביטול";
 cancel.className="secondary";
 cancel.onclick=()=>renderEditor();
 
 save.onclick=async()=>{
+
 if(!name.input.value.trim()||!start.input.value||!end.input.value||!url.input.value.trim()){
-alert("יש למלא שם, שעות וקישור נוכחות");return
+alert("יש למלא שם, שעות וקישור נוכחות");
+return
 }
-const x={name:name.input.value.trim(),start:start.input.value,end:end.input.value,url:url.input.value.trim()};
-if(sheet.input.value.trim())x.sheetUrl=sheet.input.value.trim();
+
+const x={
+name:name.input.value.trim(),
+start:start.input.value,
+end:end.input.value,
+url:url.input.value.trim()
+};
+
+if(sheet.input.value.trim()){
+x.sheetUrl=sheet.input.value.trim()
+}
+
 const cs=coaches.input.value.split(",").map(s=>s.trim()).filter(Boolean);
 if(cs.length)x.coaches=cs;
+
 const copy=structuredClone(schedules[id]||{});
 copy[editingDay]=copy[editingDay]||[];
+
 if(index<0)copy[editingDay].push(x);
 else copy[editingDay][index]=x;
+
 copy[editingDay].sort((a,b)=>min(a.start)-min(b.start));
+
 await saveSchedule(id,copy)
 };
+
 buttons.append(save,cancel);
 box.append(buttons);
 host.prepend(box)
 }
 
 async function saveSchedule(id,data){
+
 if(id==="all"){
 message($("adminStatus"),"אי אפשר לערוך את הלוח הכללי. יש לערוך את הלוח של המאמן המתאים.",true);
-return;
+return
 }
+
 try{
+
 await adminApi("/api/admin/schedule",postJson("",{id,data}));
 
 // טוענים מחדש את הנתונים שנשמרו בפועל בשרת.
 const fresh=await api("/api/schedules");
+
 schedules=fresh.schedules||{};
 tabs=fresh.tabs||tabs;
 
@@ -698,15 +1267,25 @@ render();
 renderEditor();
 
 message($("adminStatus"),"האימון נשמר והלוח הציבורי עודכן")
-}catch(e){message($("adminStatus"),e.message,true)}
+
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 }
 
+// ==========================================
+// DEVICE MANAGEMENT
+// ==========================================
+
 function friendlyDeviceName(raw){
+
 const value=String(raw||"").trim();
+
 if(!value)return "מכשיר לא מזוהה";
 
-// Custom label used by the Scriptable widget.
-if(/karate\s*daily.*scriptable|scriptable.*widget/i.test(value))return "Scriptable Widget";
+if(/karate\s*daily.*scriptable|scriptable.*widget/i.test(value)){
+return "Scriptable Widget"
+}
 
 const isIPhone=/iPhone/i.test(value);
 const isIPad=/iPad/i.test(value);
@@ -719,131 +1298,235 @@ const isFirefox=/Firefox\//i.test(value);
 const isSafari=/Safari\//i.test(value)&&!/Chrome\//i.test(value)&&!/CriOS\//i.test(value);
 const isCriOS=/CriOS\//i.test(value);
 
-let device=isIPhone?"iPhone":isIPad?"iPad":isAndroid?"Android":isWindows?"Windows":isMac?"Mac":"מכשיר";
-let browser=isEdge?"Edge":isFirefox?"Firefox":isCriOS?"Chrome":isChrome?"Chrome":isSafari?"Safari":"דפדפן";
-return device+" · "+browser;
+let device=
+isIPhone?"iPhone":
+isIPad?"iPad":
+isAndroid?"Android":
+isWindows?"Windows":
+isMac?"Mac":"מכשיר";
+
+let browser=
+isEdge?"Edge":
+isFirefox?"Firefox":
+isCriOS?"Chrome":
+isChrome?"Chrome":
+isSafari?"Safari":"דפדפן";
+
+return device+" · "+browser
 }
 
 async function refreshDevices(){
+
 try{
-const d=await adminApi("/api/admin/devices"),host=$("deviceList");
+
+const d=await adminApi("/api/admin/devices");
+const host=$("deviceList");
+
 host.replaceChildren();
-if(!d.devices.length){host.textContent="אין מכשירים רשומים";return}
+
+if(!d.devices.length){
+host.textContent="אין מכשירים רשומים";
+return
+}
 
 for(const x of d.devices){
+
 const card=document.createElement("div");
 card.className="device";
-const title=document.createElement("strong"),details=document.createElement("small");
+
+const title=document.createElement("strong");
+const details=document.createElement("small");
+
 title.textContent=x.coach_name+" · "+friendlyDeviceName(x.device_label);
 details.textContent="סטטוס: "+x.status+" · כניסה אחרונה: "+(x.last_seen_at||"לא ידוע");
+
 card.append(title,details);
 
 if(x.status==="revoked"){
+
 const b=document.createElement("button");
 b.className="secondary";
 b.textContent="ביטול חסימה / החזרת גישה";
+
 b.onclick=async()=>{
 if(!confirm("להסיר את החסימה מהמכשיר הזה? לאחר מכן יהיה צורך להתחבר אליו מחדש עם סיסמת המאמן."))return;
+
 try{
 await adminApi("/api/admin/restore",postJson("",{deviceId:x.id}));
 await refreshDevices();
 message($("adminStatus"),"החסימה הוסרה. יש להתחבר מחדש מהמכשיר.")
-}catch(e){message($("adminStatus"),e.message,true)}
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 };
+
 card.append(b)
+
 }else{
+
 const b=document.createElement("button");
 b.className="ghost";
 b.textContent="ביטול גישה למכשיר";
+
 b.onclick=async()=>{
 if(!confirm("לבטל את הגישה של המכשיר הזה?"))return;
+
 try{
 await adminApi("/api/admin/revoke",postJson("",{deviceId:x.id}));
 await refreshDevices();
 message($("adminStatus"),"הגישה בוטלה")
-}catch(e){message($("adminStatus"),e.message,true)}
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 };
+
 card.append(b)
 }
 
 const remove=document.createElement("button");
 remove.className="danger";
 remove.textContent="הסר מהרשימה";
+
 remove.onclick=async()=>{
 if(!confirm("להסיר את המכשיר של "+x.coach_name+" מהרשימה? הפעולה לא תחסום אותו. אם יתחבר שוב, הוא יופיע מחדש."))return;
+
 remove.disabled=true;
+
 try{
 await adminApi("/api/admin/delete-device",postJson("",{deviceId:x.id}));
 await refreshDevices();
 message($("adminStatus"),"המכשיר הוסר מהרשימה. ניתן להתחבר ממנו מחדש.")
-}catch(e){remove.disabled=false;message($("adminStatus"),e.message,true)}
+}catch(e){
+remove.disabled=false;
+message($("adminStatus"),e.message,true)
+}
 };
+
 card.append(remove);
 host.append(card)
 }
-}catch(e){message($("adminStatus"),e.message,true)}
+
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 }
 
+// ==========================================
+// DEFAULT COACH SCHEDULE
+// ==========================================
+
 async function saveDefault(){
-const name=$("defaultCoachName").value.trim(),schedule=$("defaultScheduleSelect").value;
-if(!name){message($("adminStatus"),"יש להזין שם מאמן",true);return}
+
+const name=$("defaultCoachName").value.trim();
+const schedule=$("defaultScheduleSelect").value;
+
+if(!name){
+message($("adminStatus"),"יש להזין שם מאמן",true);
+return
+}
+
 try{
 await adminApi("/api/admin/default-schedule",postJson("",{name,schedule}));
 message($("adminStatus"),"לוח ברירת המחדל נשמר")
-}catch(e){message($("adminStatus"),e.message,true)}
+}catch(e){
+message($("adminStatus"),e.message,true)
+}
 }
 
+// ==========================================
+// ADMIN LOGOUT AND HIDDEN ACCESS
+// ==========================================
+
 async function adminLogout(){
-try{await adminApi("/api/admin/logout",{method:"POST"})}catch{}
+
+try{
+await adminApi("/api/admin/logout",{method:"POST"})
+}catch{}
+
 adminToken="";
 localStorage.removeItem("kd_admin_token");
+
 $("adminArea").classList.add("hidden");
 $("adminLoginArea").classList.add("hidden");
 $("adminAccessPanel").classList.add("hidden");
+
 message($("adminLoginStatus"),"יצאת ממצב מנהל")
 }
 
-let secretTapCount=0,secretTapTimer=null;
+let secretTapCount=0;
+let secretTapTimer=null;
+
 function secretAdminTap(){
-  secretTapCount++;
-  if(secretTapTimer)clearTimeout(secretTapTimer);
-  secretTapTimer=setTimeout(()=>{secretTapCount=0;},2200);
-  if(secretTapCount>=5){
-    secretTapCount=0;
-    clearTimeout(secretTapTimer);
-    openAdminAccess();
-  }
+
+secretTapCount++;
+
+if(secretTapTimer)clearTimeout(secretTapTimer);
+
+secretTapTimer=setTimeout(()=>{
+secretTapCount=0
+},2200);
+
+if(secretTapCount>=5){
+secretTapCount=0;
+clearTimeout(secretTapTimer);
+openAdminAccess()
 }
+}
+
 $("adminSecretTrigger").addEventListener("click",secretAdminTap);
+
 $("adminSecretTrigger").addEventListener("keydown",e=>{
-  if(e.key==="Enter"||e.key===" "){e.preventDefault();secretAdminTap()}
+if(e.key==="Enter"||e.key===" "){
+e.preventDefault();
+secretAdminTap()
+}
 });
+
 $("closeAdminPanelBtn").onclick=closeAdminAccess;
 $("closeAdminPanelBtnInner").onclick=closeAdminAccess;
 $("adminLoginBtn").onclick=adminLogin;
-$("adminPassword").onkeydown=e=>{if(e.key==="Enter")adminLogin()};
+
+$("adminPassword").onkeydown=e=>{
+if(e.key==="Enter")adminLogin()
+};
+
 $("adminLogoutBtn").onclick=adminLogout;
 $("refreshDevicesBtn").onclick=refreshDevices;
 $("saveDefaultBtn").onclick=saveDefault;
 $("addTabBtn").onclick=addTab;
-$("editTabSelect").onchange=()=>{editingDay=0;renderEditor()};
+
+$("editTabSelect").onchange=()=>{
+editingDay=0;
+renderEditor()
+};
+
+// ==========================================
+// RESTORE SESSION
+// ==========================================
 
 async function restore(){
+
 if(!token)return;
+
 try{
 const me=await api("/api/me");
 await loadApp(me.coach,me.defaultSchedule);
 await checkAdmin()
+
 }catch{
 token="";
 localStorage.removeItem("kd_token")
 }
 }
+
 restore();
 
 setInterval(()=>{
-if(schedules&&!$("scheduleArea").classList.contains("hidden"))render()
+if(schedules&&!$("scheduleArea").classList.contains("hidden")){
+render()
+}
 },15000);
+
 </script>
 </body>
 </html>
