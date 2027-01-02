@@ -22,7 +22,7 @@ button.danger{background:#3a2427;color:#f0c4c7;border-color:#75464b}
 .links a.sheet{color:#9fc3ce;border-color:#49616a}
 input:focus,select:focus{border-color:var(--accent-light)}
 </style></head><body><main>
-<header><div class="mark">לוחם שלו S.K.I</div><h1>לוז אימונים שבועי</h1><div class="subtitle">לחיות מתוך עוצמה</div></header>
+<header><div class="mark" id="adminSecretTrigger" role="button" tabindex="0" aria-label="כותרת האתר">לוחם שלו S.K.I</div><h1>לוז אימונים שבועי</h1><div class="subtitle">לחיות מתוך עוצמה</div></header>
 
 <section id="loginPanel" class="panel">
 <h2>כניסת מאמנים</h2>
@@ -53,8 +53,8 @@ input:focus,select:focus{border-color:var(--accent-light)}
 <div id="sessions"></div>
 </div>
 
-<div class="panel">
-<div class="row"><h2 style="margin:0">ניהול מערכת</h2><button id="adminToggle" class="ghost">כניסת מנהל</button></div>
+<div id="adminAccessPanel" class="panel hidden">
+<div class="row"><h2 style="margin:0">ניהול מערכת</h2><button id="closeAdminPanelBtn" class="ghost">סגור ניהול</button></div>
 <div id="adminLoginArea" class="hidden" style="margin-top:14px">
 <label for="adminPassword">סיסמת מנהל</label>
 <input id="adminPassword" type="password" autocomplete="current-password" placeholder="סיסמת מנהל">
@@ -63,7 +63,7 @@ input:focus,select:focus{border-color:var(--accent-light)}
 </div>
 
 <div id="adminArea" class="hidden" style="margin-top:16px">
-<div class="row"><span class="pill">הרשאת מנהל פעילה במכשיר זה</span><button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button></div>
+<div class="row"><span class="pill">הרשאת מנהל פעילה במכשיר זה</span><div class="row"><button id="closeAdminPanelBtnInner" class="ghost">סגור ניהול</button><button id="adminLogoutBtn" class="ghost">יציאה ממצב מנהל</button></div></div>
 
 <div class="admin-nav" role="tablist" aria-label="אזורי ניהול">
 <button type="button" class="active" role="tab" aria-selected="true" data-admin-section="boards">לוחות ואימונים</button>
@@ -327,6 +327,25 @@ b.setAttribute("aria-selected",String(active))
 
 document.querySelectorAll("[data-admin-section]").forEach(b=>b.addEventListener("click",()=>setAdminSection(b.dataset.adminSection)));
 
+function openAdminAccess(){
+  $("adminAccessPanel").classList.remove("hidden");
+  if(adminToken){
+    $("adminLoginArea").classList.add("hidden");
+    $("adminArea").classList.remove("hidden");
+    setAdminSection("boards");
+    refreshAdminLists();
+  }else{
+    $("adminArea").classList.add("hidden");
+    $("adminLoginArea").classList.remove("hidden");
+  }
+}
+
+function closeAdminAccess(){
+  $("adminAccessPanel").classList.add("hidden");
+  $("adminLoginArea").classList.add("hidden");
+  $("adminArea").classList.add("hidden");
+}
+
 async function adminLogin(){
 const password=$("adminPassword").value;
 if(!password){message($("adminLoginStatus"),"יש להזין סיסמת מנהל",true);return}
@@ -350,10 +369,10 @@ async function checkAdmin(){
 if(!adminToken)return;
 try{
 await adminApi("/api/admin/me");
-$("adminArea").classList.remove("hidden");
+// משאירים את הרשאת המנהל פעילה, אך מסתירים את ממשק הניהול עד לפתיחה המכוונת.
+$("adminArea").classList.add("hidden");
 $("adminLoginArea").classList.add("hidden");
-setAdminSection("boards");
-await refreshAdminLists()
+$("adminAccessPanel").classList.add("hidden");
 }catch{
 adminToken="";
 localStorage.removeItem("kd_admin_token");
@@ -675,11 +694,28 @@ try{await adminApi("/api/admin/logout",{method:"POST"})}catch{}
 adminToken="";
 localStorage.removeItem("kd_admin_token");
 $("adminArea").classList.add("hidden");
-$("adminLoginArea").classList.remove("hidden");
+$("adminLoginArea").classList.add("hidden");
+$("adminAccessPanel").classList.add("hidden");
 message($("adminLoginStatus"),"יצאת ממצב מנהל")
 }
 
-$("adminToggle").onclick=()=>$("adminLoginArea").classList.toggle("hidden");
+let secretTapCount=0,secretTapTimer=null;
+function secretAdminTap(){
+  secretTapCount++;
+  if(secretTapTimer)clearTimeout(secretTapTimer);
+  secretTapTimer=setTimeout(()=>{secretTapCount=0;},2200);
+  if(secretTapCount>=5){
+    secretTapCount=0;
+    clearTimeout(secretTapTimer);
+    openAdminAccess();
+  }
+}
+$("adminSecretTrigger").addEventListener("click",secretAdminTap);
+$("adminSecretTrigger").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();secretAdminTap()}
+});
+$("closeAdminPanelBtn").onclick=closeAdminAccess;
+$("closeAdminPanelBtnInner").onclick=closeAdminAccess;
 $("adminLoginBtn").onclick=adminLogin;
 $("adminPassword").onkeydown=e=>{if(e.key==="Enter")adminLogin()};
 $("adminLogoutBtn").onclick=adminLogout;
